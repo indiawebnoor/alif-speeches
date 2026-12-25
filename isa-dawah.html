@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>The Dawah of Prophet Isa (AS) — Khutbah Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --quran-bg: #1c1917;
+      --quran-border: #d97706;
+      --hadith-bg: #172554;
+      --hadith-border: #3b82f6;
+      --hook-bg: rgba(16, 185, 129, 0.1);
+      --font-size: 16px;
+      /* Tajweed Colors (Dark Stage Mode) */
+      --tj-ghunnah: #4ade80;
+      --tj-ikhfa: #fb923c;
+      --tj-qalqalah: #38bdf8;
+      --tj-madd: #f472b6;
+    }
+
+    body.light-mode {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --quran-bg: #fffbeb;
+      --quran-border: #d97706;
+      --hadith-bg: #eff6ff;
+      --hadith-border: #2563eb;
+      --hook-bg: #ecfdf5;
+      /* Tajweed Colors (Light Mode) */
+      --tj-ghunnah: #15803d;
+      --tj-ikhfa: #c2410c;
+      --tj-qalqalah: #0369a1;
+      --tj-madd: #be185d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Anek Tamil', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: 1.7;
+      padding-bottom: 70px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .title-group p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-ctrl {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ctrl:active { transform: scale(0.95); }
+
+    /* Tab Bar */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 13px;
+      font-family: 'Anek Tamil', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    /* Tajweed Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Tajweed Classes */
+    .gh { color: var(--tj-ghunnah); }
+    .ik { color: var(--tj-ikhfa); }
+    .ql { color: var(--tj-qalqalah); }
+    .md { color: var(--tj-madd); }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    p { margin-bottom: 10px; }
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 7px; }
+
+    /* Quran, Hadith & Hook Boxes */
+    .quran-box {
+      background: var(--quran-bg);
+      border-left: 4px solid var(--quran-border);
+      border-radius: 8px;
+      padding: 14px 15px;
+      margin: 12px 0;
+    }
+
+    .hadith-box {
+      background: var(--hadith-bg);
+      border-left: 4px solid var(--hadith-border);
+      border-radius: 8px;
+      padding: 14px 15px;
+      margin: 12px 0;
+    }
+
+    .hook-box {
+      background: var(--hook-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.45em;
+      line-height: 2;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .ref {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Bottom Tab Navigation */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: 'Anek Tamil', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="top-row">
+      <div class="title-group">
+        <h1>The Dawah of Prophet Isa (AS)</h1>
+        <p>Khutbah Stage Notes • Tajweed Highlighted</p>
+      </div>
+      <div class="controls">
+        <button class="btn-ctrl" onclick="changeFont(-1)">A-</button>
+        <button class="btn-ctrl" onclick="changeFont(1)">A+</button>
+        <button class="btn-ctrl" onclick="toggleTheme()" id="themeBtn">☀️</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" onclick="openTab(0)">1. Khutbah</button>
+      <button class="tab-btn" onclick="openTab(1)">2. Opening</button>
+      <button class="tab-btn" onclick="openTab(2)">3. Tawhid</button>
+      <button class="tab-btn" onclick="openTab(3)">4. Ahmad ﷺ</button>
+      <button class="tab-btn" onclick="openTab(4)">5. Ansari</button>
+      <button class="tab-btn" onclick="openTab(5)">6. 2nd Khutbah</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="legend">
+      <strong>Tajweed:</strong>
+      <span><i class="dot" style="background:var(--tj-ghunnah)"></i>Ghunnah/Idgham</span>
+      <span><i class="dot" style="background:var(--tj-ikhfa)"></i>Ikhfa</span>
+      <span><i class="dot" style="background:var(--tj-qalqalah)"></i>Qalqalah</span>
+      <span><i class="dot" style="background:var(--tj-madd)"></i>Madd (4–6)</span>
+    </div>
+
+    <!-- TAB 1 -->
+    <section class="tab-panel active" id="tab-0">
+      <div class="card">
+        <div class="section-title">TAB 1: Khutbah al-Hajah</div>
+        <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="arabic">إِ<span class="gh">نَّ</span> الْحَمْدَ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ وَنَسْتَغْفِرُهُ وَنَعُوذُ بِاللَّهِ مِ<span class="ik">نْ شُ</span>رُورِ أَ<span class="ik">نْفُ</span>سِنَا وَمِ<span class="ik">نْ سَ</span>يِّئَاتِ أَعْمَالِنَا مَ<span class="gh">نْ يَ</span>هْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ وَمَ<span class="gh">نْ يُ</span>ضْلِلْ فَلَا هَادِيَ لَهُ وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَ<span class="gh">نَّ</span> مُحَ<span class="gh">مَّ</span>دًا عَبْدُهُ وَرَسُولُهُ</div>
+        <div class="arabic">أَرْسَلَهُ بِالْهُدَىٰ وَدِينِ الْحَقِّ لِيُظْهِرَهُ عَلَى الدِّينِ كُلِّهِ وَلَوْ كَرِهَ الْمُشْرِكُونَ</div>
+        <div class="arabic">اللَّهُ<span class="gh">مَّ</span> صَلِّ عَلَى مُحَ<span class="gh">مَّ</span><span class="gh">دٍ وَ</span>عَلَى آلِ مُحَ<span class="gh">مَّ</span>دٍ، كَمَا صَلَّيْتَ عَلَى إِ<span class="ql">بْ</span>رَاهِيمَ، وَعَلَى آلِ إِ<span class="ql">بْ</span>رَاهِيمَ، إِ<span class="gh">نَّ</span>كَ حَمِي<span class="gh">دٌ مَ</span>جِيدٌ، اللَّهُ<span class="gh">مَّ</span> بَارِكْ عَلَى مُحَ<span class="gh">مَّ</span><span class="gh">دٍ وَ</span>عَلَى آلِ مُحَ<span class="gh">مَّ</span>دٍ، كَمَا بَارَكْتَ عَلَى إِ<span class="ql">بْ</span>رَاهِيمَ، وَعَلَى آلِ إِ<span class="ql">بْ</span>رَاهِيمَ، إِ<span class="gh">نَّ</span>كَ حَمِي<span class="gh">دٌ مَ</span>جِيدٌ</div>
+
+        <div class="quran-box">
+          <span class="ref">ஆல இம்ரான் (3:102)</span>
+          <div class="arabic">يَ<span class="md">آ</span> أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ وَلَا تَمُوتُ<span class="gh">نَّ</span> إِلَّا وَأَ<span class="ik">نتُ</span><span class="gh">م مُّ</span>سْلِمُونَ</div>
+        </div>
+
+        <div class="quran-box">
+          <span class="ref">அந்நிஸா (4:1)</span>
+          <div class="arabic">يَ<span class="md">آ</span> أَيُّهَا ال<span class="gh">نَّ</span>اسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُ<span class="gh">م مِّ</span><span class="gh">ن نَّ</span>فْ<span class="gh">سٍ وَ</span>احِدَ<span class="gh">ةٍ وَ</span>خَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالً<span class="ik">ا كَ</span>ثِي<span class="gh">رًا وَ</span>نِسَ<span class="md">آ</span>ءً ۚ وَاتَّقُوا اللَّهَ الَّذِي تَسَ<span class="md">آ</span>ءَلُونَ بِهِ وَالْأَرْحَامَ ۚ إِ<span class="gh">نَّ</span> اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا</div>
+        </div>
+
+        <div class="quran-box">
+          <span class="ref">அல்-அஹ்ஸாப் (33:70–71)</span>
+          <div class="arabic">يَ<span class="md">آ</span> أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلً<span class="ik">ا سَ</span>دِيدًا ۝ يُصْلِحْ لَكُمْ أَعْمَالَكُمْ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ ۗ وَمَ<span class="gh">ن يُ</span>طِعِ اللَّهَ وَرَسُولَهُ فَقَ<span class="ql">دْ</span> فَازَ فَوْزً<span class="ik">ا عَ</span>ظِيمًا</div>
+        </div>
+
+        <div class="arabic" style="margin-top:12px;">إِ<span class="gh">نَّ</span> أَصْدَقَ الْحَدِيثِ كِتَابُ اللَّهِ، وَأَحْسَنَ الْهَدْيِ هَدْيُ مُحَ<span class="gh">مَّ</span>دٍ، وَشَرَّ الْأُمُورِ مُحْدَثَاتُهَا، وَكُلَّ مُحْدَثَ<span class="ql">ةٍ بِ</span>دْعَةٌ، وَكُلَّ بِ<span class="ql">دْ</span>عَ<span class="ik">ةٍ ضَ</span>لَالَةٌ، وَكُلَّ ضَلَالَ<span class="ik">ةٍ فِ</span>ي ال<span class="gh">نَّ</span>ارِ.</div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="tab-panel" id="tab-1">
+      <div class="card">
+        <div class="section-title">TAB 2: Opening — The Cosmic Tremor <span class="time-badge">3 Min</span></div>
+        <div class="hook-box"><strong>HOOK 1 — Start with the Thunder</strong></div>
+
+        <div class="quran-box">
+          <span class="ref">Surah Maryam (19:90–93)</span>
+          <div class="arabic">تَكَادُ السَّمَاوَاتُ يَتَفَطَّرْنَ مِنْهُ وَتَ<span class="ik">نشَ</span>قُّ الْأَرْضُ وَتَخِرُّ الْجِبَالُ هَدًّا ۝</div>
+          <p>இவர்களின் இந்தக் கூற்றினால் வானங்கள் வெடித்து பூமி பிளந்து மலைகள் சிதறுண்டு விடும் போதிலும்.</p>
+          <p><em>ஒரு வார்த்தை — ஒரு கூற்று வானங்கள், பூமி பிளந்து மலைகளை சிதறடிக்கப் போதுமானதாக இருக்கிறது. அந்த ஆபத்தான சொல் என்ன? அல்லாஹ்வை கோபப்படுத்துகின்ற அந்த வார்த்தை என்ன?</em></p>
+
+          <div class="arabic">أَ<span class="ik">ن دَ</span>عَوْا لِلرَّحْمَٰنِ وَلَدًا ۝</div>
+          <p>அவர்கள் அர்ரஹ்மானுக்கு ஒரு குமாரன் உண்டென்று தாவாச்செய்வதினால்—</p>
+
+          <div class="arabic">وَمَا يَ<span class="ik">نبَ</span>غِي لِلرَّحْمَٰنِ أَ<span class="gh">ن يَ</span>تَّخِذَ وَلَدًا ۝</div>
+          <p>ஒரு குமாரனை எடுத்துக் கொள்வது அல்லாஹ்வுக்குத் தேவையில்லாதது.</p>
+
+          <div class="arabic">إِ<span class="ik">ن كُ</span>لُّ مَ<span class="ik">ن فِ</span>ي السَّمَاوَاتِ وَالْأَرْضِ إِلَّا<span class="md">ٓ</span> آتِي الرَّحْمَٰنِ عَ<span class="ql">بْ</span>دًا ۝</div>
+          <p>ஏனென்றால் வானங்களிலும், பூமியிலும் உள்ள ஒவ்வொருவரும் அர்ரஹ்மானிடம் அடிமையாய் வருபவரேயன்றி வேறில்லை.</p>
+        </div>
+
+        <ul>
+          <li><strong>Bridge to Today (December 25th):</strong> Around the world today, millions remember Prophet Isa (AS).</li>
+          <li>Instead of reacting emotionally, let us go straight to Allah's Book and ask one clear question: <strong>What was the actual Dawah of Prophet Isa (AS)?</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="tab-panel" id="tab-2">
+      <div class="card">
+        <div class="section-title">TAB 3: Pillar 1 — Tawhid, Miracles Bi-Idhnillah & The Signpost <span class="time-badge">5 Min</span></div>
+
+        <div class="quran-box">
+          <span class="ref">ஈஸா (அலை) அவர்களின் அழைப்பு — Surah Al-Ma'idah (5:72)</span>
+          <div class="arabic">وَقَالَ الْمَسِيحُ يَا بَنِ<span class="md">يٓ</span> إِسْرَ<span class="md">آ</span>ئِيلَ اعْبُدُوا اللَّهَ رَبِّي وَرَبَّكُمْ ۖ إِ<span class="gh">نَّ</span>هُ مَ<span class="gh">ن يُ</span>شْرِكْ بِاللَّهِ فَقَ<span class="ql">دْ</span> حَرَّمَ اللَّهُ عَلَيْهِ الْجَ<span class="gh">نَّ</span>ةَ وَمَأْوَاهُ ال<span class="gh">نَّ</span>ارُ ۖ وَمَا لِلظَّالِمِينَ مِنْ أَ<span class="ik">نصَ</span>ارٍ</div>
+          <p>மஸீஹ் கூறினார்: “இஸ்ராயீலின் சந்ததியினரே! என்னுடைய இறைவனும், உங்களுடைய இறைவனுமாகிய அல்லாஹ்வை வணங்குங்கள்” என்று. எனவே எவனொருவன் அல்லாஹ்வுக்கு இணை கற்பிப்பானோ அவனுக்கு அல்லாஹ் சுவனபதியை நிச்சயமாக ஹராமாக்கிவிட்டான், மேலும் அவன் ஒதுங்குமிடம் நரகமேயாகும், அக்கிரமக்காரர்களுக்கு உதவிபுரிபவர் எவருமில்லை.</p>
+        </div>
+
+        <ul>
+          <li><strong>His Core Call:</strong> என்னுடைய இறைவனும், உங்களுடைய இறைவனுமாகிய அல்லாஹ்வை வணங்குங்கள்.</li>
+          <li>எவனொருவன் அல்லாஹ்வுக்கு இணை கற்பிப்பானோ அவனுக்கு அல்லாஹ் சுவனபதியை நிச்சயமாக ஹராமாக்கிவிட்டான்.</li>
+        </ul>
+
+        <div class="quran-box">
+          <span class="ref">ஈஸா நபி (அலை) — Surah Ali 'Imran (3:49)</span>
+          <div class="arabic">وَرَسُولً<span class="md">ا</span> إِلَىٰ بَنِ<span class="md">يٓ</span> إِسْرَ<span class="md">آ</span>ئِيلَ أَ<span class="gh">نِّ</span>ي قَ<span class="ql">دْ</span> جِئْتُكُ<span class="ik">م بِ</span>آيَ<span class="gh">ةٍ مِّ</span>ن رَّبِّكُمْ ۖ</div>
+          <p>இஸ்ராயீலின் சந்ததியினருக்குத் தூதராகவும் (அவரை ஆக்குவான்; இஸ்ரவேலர்களிடம் அவர்:) “நான் உங்கள் இறைவனிடமிருந்து ஓர் அத்தாட்சியுடன் நிச்சயமாக வந்துள்ளேன்;</p>
+
+          <div class="arabic">أَ<span class="gh">نِّ</span><span class="md">يٓ</span> أَخْلُقُ لَكُ<span class="gh">م مِّ</span>نَ الطِّينِ كَهَيْئَةِ الطَّيْرِ فَأَ<span class="ik">نفُ</span>خُ فِيهِ فَيَكُونُ طَيْرً<span class="ik">ا بِ</span>إِذْنِ اللَّهِ ۖ</div>
+          <p>நான் உங்களுக்காக களிமண்ணால் ஒரு பறவையின் உருவத்தை உண்டாக்கி நான் அதில் ஊதுவேன்; அது <strong>அல்லாஹ்வின் அனுமதியைக் கொண்டு</strong> (உயிருடைய) பறவையாகிவிடும்.</p>
+
+          <div class="arabic">وَأُ<span class="ql">بْ</span>رِئُ الْأَكْمَهَ وَالْأَ<span class="ql">بْ</span>رَصَ وَأُحْيِي الْمَوْتَىٰ بِإِذْنِ اللَّهِ ۖ</div>
+          <p>பிறவிக் குருடர்களையும், வெண் குஷ்டரோகிகளையும் குணப்படுத்துவேன்; <strong>அல்லாஹ்வின் அனுமதியைக் கொண்டு</strong> இறந்தோரையும் உயிர்ப்பிப்பேன்;</p>
+
+          <div class="arabic">وَأُنَبِّئُكُ<span class="ik">م بِ</span>مَا تَأْكُلُونَ وَمَا تَدَّخِرُونَ فِي بُيُوتِكُمْ ۚ</div>
+          <p>நீங்கள் உண்பவற்றையும், நீங்கள் உங்கள் வீடுகளில் சேகரம் செய்து வைப்பவற்றையும் பற்றி நான் உங்களுக்கு எடுத்துக் கூறுவேன்.</p>
+
+          <div class="arabic">إِ<span class="gh">نَّ</span> فِي ذَٰلِكَ لَآيَةً لَّكُمْ إِ<span class="ik">ن كُ</span><span class="ik">نتُ</span><span class="gh">م مُّ</span>ؤْمِنِينَ</div>
+          <p>நீங்கள் முஃமின்கள் (நம்பிக்கையாளர்) ஆக இருந்தால் நிச்சயமாக இவற்றில் உங்களுக்குத் திடமான அத்தாட்சி இருக்கிறது” (என்று கூறினார்).</p>
+        </div>
+
+        <ul>
+          <li><strong>Miracles <em>Bi-Idhnillah</em>:</strong> Forming a bird from clay, healing the blind and the leper, raising the dead—spotlight the golden phrase repeated inside this single verse: <strong><em>bi-idhnillah</em></strong> (<em>by the permission of Allah</em>).</li>
+        </ul>
+
+        <div class="hook-box">
+          <strong>HOOK 2 (MAIN MIDSECTION RESET) — The Highway Signpost Metaphor (வழிகாட்டும் பலகை)</strong>
+          <ul style="margin-top:8px; margin-bottom:0;">
+            <li>Paint the scene: Driving on a highway at night toward a great city; you see a massive, brightly lit signpost: <strong>Nagercoil → Chennai (695 KM)</strong>.</li>
+            <li>Imagine a traveler going to Chennai stepping out of his car, settling near the metal pole, and spending his time there instead of driving to the city.</li>
+            <li>Every miracle Isa (AS) performed was a <strong>glowing signpost</strong> pointing away from himself and straight to Allah.</li>
+          </ul>
+        </div>
+
+        <p><strong>The 30-Second Mirror for Our Ummah:</strong></p>
+        <ul>
+          <li>Pause and turn the mirror inward—this is not only a mistake of past nations.</li>
+          <li>Pious scholars and righteous teachers who spent their lives pointing people to the Quran and Sunnah are turned into <em>walis</em> after death, and people begin turning to <em>them</em> instead of Allah.</li>
+          <li><strong>Lesson:</strong> Respect the signpost, honor the righteous, but never turn in worship to anyone except the destination—Allah alone. <em>(Keep crisp at 30 seconds and move on.)</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="tab-panel" id="tab-3">
+      <div class="card">
+        <div class="section-title">TAB 4: Pillar 2 — The Missing Brick & Glad Tidings of Ahmad ﷺ <span class="time-badge">4 Min</span></div>
+
+        <div class="hook-box">
+          <strong>HOOK 3 (30-SECOND IMAGERY LIFT) — The Palace Riddle</strong>
+          <p style="margin-top:6px; margin-bottom:0;">ஒரு அலங்காரமான கட்டிடம். அழகாக கட்டப்பட்டுள்ளது. அதன் தூண்களும் வளைவுகளும் கண்களை ஈர்க்கின்றன. ஆனால் ஒரு செங்கல் மட்டும் வைக்கப்படாமல் இருக்கிறது. சிந்தித்துப் பாருங்கள்: அந்த கட்டிடத்தைப் பார்ப்பவர்களின் மனங்களில் இந்த கேள்வி தான் எழும்...</p>
+        </div>
+
+        <div class="hadith-box">
+          <span class="ref">ஸஹீஹுல் புஹாரி: 3535 — அபூஹுரைரா (ரலி)</span>
+          <p>அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்: “எனது நிலையும் எனக்கு முன்பிருந்த இறைத்தூதர்களின் நிலையும் ஒரு வீட்டைக் கட்டி அதை அழகாக அலங்கரித்து, ஒரு மூலையில் ஒரு செங்கல் அளவுக்குள்ள இடத்தை மட்டும் விட்டுவிட்ட ஒரு மனிதரின் நிலை போன்றதாகும். மக்கள் அதைச் சுற்றிப் பார்த்துவிட்டு ஆச்சரியமடைந்து, ‘இந்தச் செங்கல் (இங்கே) வைக்கப்பட்டிருக்கக் கூடாதா?’ என்று கேட்கலானார்கள். <strong>நான்தான் அந்தச் செங்கல். மேலும், நான் தான் இறைத்தூதர்களில் இறுதியானவன்.</strong>”</p>
+        </div>
+
+        <p>அந்த கட்டிடத்தின் முற்பகுதியில் நின்று கொண்டு நபி ஈஸா (அலை) மக்களுக்குப் பிரச்சாரம் செய்தார்கள்:</p>
+
+        <div class="quran-box">
+          <span class="ref">Surah As-Saff (61:6)</span>
+          <div class="arabic">وَإِذْ قَالَ عِيسَى ا<span class="ql">بْ</span>نُ مَرْيَمَ يَا بَنِ<span class="md">يٓ</span> إِسْرَ<span class="md">آ</span>ئِيلَ إِ<span class="gh">نِّ</span>ي رَسُولُ اللَّهِ إِلَيْكُ<span class="gh">م مُّ</span>صَدِّقًا لِّمَا بَيْنَ يَدَيَّ مِنَ التَّوْرَاةِ وَمُبَشِّرً<span class="ik">ا بِ</span>رَسُو<span class="gh">لٍ يَ</span>أْتِي مِ<span class="ik">ن بَ</span>عْدِي اسْمُهُ<span class="md">ٓ</span> أَحْمَدُ ۖ</div>
+          <p>மேலும், மர்யமின் குமாரர் ஈஸா: “இஸ்ராயீல் மக்களே! எனக்கு முன்னுள்ள தவ்ராத்தை மெய்ப்பிப்பவனாகவும்; எனக்குப் பின்னர் வரவிருக்கும் “அஹமது” என்னும் பெயருடைய தூதரைப் பற்றி நன்மாராயம் கூறுபவனாகவும் இருக்கும் நிலையில் அல்லாஹ்வின் தூதனாக உங்களிடம் வந்துள்ளேன்” என்று கூறிய வேளையை (நபியே! நீர் நினைவு கூர்வீராக!)</p>
+        </div>
+
+        <ul>
+          <li>Prophet Isa (AS) never claimed to be the end of the story.</li>
+          <li>He stood in front of that great palace of Prophethood and prepared his people's hearts to recognize the final corner brick—even giving them his name: <strong>Ahmad ﷺ</strong>.</li>
+          <li>ஈஸா (அலை) அவர்களின் அழைப்பை யார் பின்பற்றுகிறார்களோ அவர்கள் இன்று நபி (ஸல்) அவர்களைத் தான் பின்பற்றியாக வேண்டும்.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section class="tab-panel" id="tab-4">
+      <div class="card">
+        <div class="section-title">TAB 5: Pillar 3 — Man Ansari Ilallah & The Unchanging Testimony <span class="time-badge">3 Min</span></div>
+
+        <div class="hook-box">
+          <strong>HOOK 4 (30-SECOND ENERGY LIFT) — The Piercing Question</strong>
+          <ul style="margin-top:6px; margin-bottom:0;">
+            <li>மக்களுக்கிடையில் நிராகரிப்பை உணர்ந்த ஈஸா (அலை) அவர்கள்:</li>
+            <li>He didn't ask, <em>"Who will admire me?"</em> or <em>"Who will celebrate my birthday?"</em></li>
+            <li>He asked one piercing question: <strong><em>Man ansari ilallah?</em></strong> <em>(Hold 3 seconds of silence.)</em></li>
+          </ul>
+        </div>
+
+        <div class="quran-box">
+          <span class="ref">Surah Ali 'Imran (3:52)</span>
+          <div class="arabic">فَلَ<span class="gh">مَّ</span><span class="md">آ</span> أَحَسَّ عِيسَىٰ مِنْهُمُ الْكُفْرَ قَالَ مَنْ أَ<span class="ik">نصَ</span>ارِ<span class="md">يٓ</span> إِلَى اللَّهِ ۖ قَالَ الْحَوَارِيُّونَ نَحْنُ أَ<span class="ik">نصَ</span>ارُ اللَّهِ آمَ<span class="gh">نَّ</span>ا بِاللَّهِ وَاشْهَ<span class="ql">دْ</span> بِأَ<span class="gh">نَّ</span>ا مُسْلِمُونَ</div>
+          <p>அவர்களில் குஃப்ரு இருப்பதை ஈஸா உணர்ந்த போது: “அல்லாஹ்வின் பாதையில் எனக்கு உதவி செய்பவர்கள் யார்?” என்று அவர் கேட்டார்; (அதற்கு அவருடைய சிஷ்யர்களான) ஹவாரிய்யூன்: “நாங்கள் அல்லாஹ்வுக்காக (உங்கள்) உதவியாளர்களாக இருக்கிறோம், நிச்சயமாக நாங்கள் அல்லாஹ்வின் மீது ஈமான் கொண்டுள்ளோம்; திடமாக நாங்கள் (அவனுக்கு முற்றிலும் வழிப்பட்ட) முஸ்லிம்களாக இருக்கின்றோம், என்று நீங்கள் சாட்சி சொல்லுங்கள்” எனக் கூறினர்.</p>
+        </div>
+
+        <p><strong>நாங்கள் இருக்கிறோம் என்று ஹவாரிய்யூன்கள் கூறினார்கள்.</strong> நபி ஈஸா (அலை) அல்லாஹ்வுக்காக உதவி கேட்டார். அவருடைய சீடர்கள் அல்லாஹ்வுக்காக உதவுகிறோம் என்று சாட்சி கூறினார்கள்.</p>
+        <ul>
+          <li>ஆனால் இன்று இணைவைப்பின் தாக்கம் அதிகரிக்கும் போது</li>
+          <li>தர்காக்கள் பள்ளிவாசல்களுக்கு மாற்றாக மாறும் போது</li>
+          <li>யானை ஊர்வலங்கள் மக்களின் பொழுது போக்காகும் போது</li>
+          <li>குர்ஆனுக்குப் பதிலாக மவ்லீதுகளும் பாடல்களும் மாறும் போது</li>
+          <li>அல்லாஹ்வின் மீதான அச்சமற்ற நிலையில் மக்கள் ஷிர்க்கை கொண்டாடும் போது</li>
+        </ul>
+        <p><strong>யார் இருக்கிறீர்கள்? அல்லாஹ்வின் உதவியாளர்கள்? எங்கிருக்கிறீர்கள்? நான் இருக்கிறேன் என்று கை உயர்த்த எத்தனை பேர்?</strong></p>
+
+        <div class="arabic" style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">أَقُولُ قَوْلِي هَٰذَا وَأَسْتَغْفِرُ اللَّهَ لِي وَلَكُمْ وَلِسَ<span class="md">آ</span>ئِرِ الْمُسْلِمِينَ فَاسْتَغْفِرُوهُ إِ<span class="gh">نَّ</span>هُ هُوَ الْغَفُورُ الرَّحِيمُ</div>
+      </div>
+    </section>
+
+    <!-- TAB 6 -->
+    <section class="tab-panel" id="tab-5">
+      <div class="card">
+        <div class="section-title">TAB 6: Second Khutbah — The Unfinished Dawah & Closing Du'a <span class="time-badge">5 + 3 Min</span></div>
+
+        <div class="arabic">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِهِ الْأَمِينِ، وَعَلَى آلِهِ وَصَحْبِهِ أَ<span class="ql">جْ</span>مَعِينَ. أَ<span class="gh">مَّ</span>ا بَعْدُ، فَيَا عِبَادَ اللَّهِ، أُوصِيكُمْ أَوَّلً<span class="gh">ا وَ</span>نَفْسِي بِتَ<span class="ql">قْ</span>وَى اللَّهِ.</div>
+
+        <p>தொட்டிலில் “நான் அல்லாஹ்வின் அடிமை” என்று தமது பிரச்சாரத்தைத் தொடங்கிய நபி ஈஸா (அலை) தமது வாழ்நாள் முழுவதும் இந்த பிரச்சாரத்தை தாம் அல்லாஹ்வின் பால் அழைக்கப்பட்ட நாள் வரை தொடர்ந்தார்கள். பின்னர் இன்ஷா அல்லாஹ் அல்லாஹ்வின் கட்டளைப்படி மீண்டும் இந்த உலகிற்கு வந்து நபி (ஸல்) அவர்களின் ஷரீஆத்தைப் பேணி ஆட்சி செய்வார்கள்.</p>
+        <p>அவர்களின் பிரச்சாரம் எந்த நிலையிலும் அணுவிடை தவறாத பிரச்சாரம். அதை நாளை மறுமையில் அல்லாஹ்விற்கு முன்னால் அழகாக எடுத்துரைப்பார்கள்:</p>
+
+        <div class="quran-box">
+          <span class="ref">Surah Al-Ma'idah (5:116–117)</span>
+          <div class="arabic">وَإِذْ قَالَ اللَّهُ يَا عِيسَى ا<span class="ql">بْ</span>نَ مَرْيَمَ أَأَ<span class="ik">نتَ</span> قُلْتَ لِل<span class="gh">نَّ</span>اسِ اتَّخِذُونِي وَأُ<span class="gh">مِّ</span>يَ إِلَٰهَيْنِ مِ<span class="ik">ن دُ</span>ونِ اللَّهِ ۖ</div>
+          <p>இன்னும், "மர்யமுடைய மகன் ஈஸாவே, ‘அல்லாஹ்வையன்றி என்னையும் என் தாயாரையும் இரு கடவுள்களாக ஆக்கிக்கொள்ளுங்கள்’ என்று மனிதர்களிடம் நீர் கூறினீரா?" என்று அல்லாஹ் கேட்கும் போது—</p>
+
+          <div class="arabic">قَالَ سُ<span class="ql">بْ</span>حَانَكَ مَا يَكُونُ لِ<span class="md">يٓ</span> أَنْ أَقُولَ مَا لَيْسَ لِي بِحَقٍّ ۚ إِ<span class="ik">ن كُ</span><span class="ik">نتُ</span> قُلْتُهُ فَقَ<span class="ql">دْ</span> عَلِمْتَهُ ۚ تَعْلَمُ مَا فِي نَفْسِي وَلَ<span class="md">آ</span> أَعْلَمُ مَا فِي نَفْسِكَ ۚ إِ<span class="gh">نَّ</span>كَ أَ<span class="ik">نتَ</span> عَلَّامُ الْغُيُوبِ ۝</div>
+          <p>அவர், "நீ மிகவும் தூய்மையானவன்; எனக்கு உரிமையில்லாத ஒன்றை நான் சொல்வதற்கில்லை; அவ்வாறு நான் கூறியிருந்தால், நீ அதை நிச்சயமாக அறிந்திருப்பாய்; என் மனதிலுள்ளதை நீ அறிகிறாய்; உன் உள்ளத்திலிருப்பதை நான் அறிய மாட்டேன்; நிச்சயமாக நீயே மறைவானவற்றையெல்லாம் நன்கு அறிபவன்" என்று கூறுவார்.</p>
+
+          <div class="arabic">مَا قُلْتُ لَهُمْ إِلَّا مَ<span class="md">آ</span> أَمَرْتَنِي بِهِ<span class="md">ٓ</span> أَنِ اعْبُدُوا اللَّهَ رَبِّي وَرَبَّكُمْ ۚ وَكُ<span class="ik">نتُ</span> عَلَيْهِمْ شَهِيدً<span class="gh">ا مَّ</span>ا دُمْتُ فِيهِمْ ۖ فَلَ<span class="gh">مَّ</span>ا تَوَفَّيْتَنِي كُ<span class="ik">نتَ</span> أَ<span class="ik">نتَ</span> الرَّقِيبَ عَلَيْهِمْ ۚ وَأَ<span class="ik">نتَ</span> عَلَىٰ كُلِّ شَ<span class="ik">يْءٍ شَ</span>هِيدٌ</div>
+          <p>"நீ எனக்குக் கட்டளையிட்டபடி ‘என்னுடைய இறைவனும், உங்களுடைய இறைவனுமாகிய அல்லாஹ்வையே வணங்குங்கள்’ என்பதைத் தவிர வேறு எதையும் அவர்களுக்கு நான் கூறவில்லை; மேலும், நான் அவர்களுடன் இருந்த காலமெல்லாம் அவர்களைக் கண்காணிப்பவனாக இருந்தேன்; அப்பால் நீ என்னைக் கைப்பற்றிய பின்னர் நீயே அவர்கள் மீது கண்காணிப்பவனாக இருந்தாய். நீயே எல்லாப் பொருட்கள் மீதும் சாட்சியாக இருக்கிறாய்."</p>
+        </div>
+
+        <div class="hook-box">
+          <strong>இன்றைய குத்பா முடிந்து வீடுகளுக்குச் செல்லும் போது:</strong>
+          <ol style="margin-top:6px; margin-bottom:0;">
+            <li>அல்லாஹ் அனுப்பிய அனைத்து நபிமார்களும் அல்லாஹ்வின் பால் தான் மனிதர்களை அழைத்தார்கள். நபிமார்களும் நல்லடியார்களும் வழிகாட்டிப்பலகை; நாம் பாதையை மறந்து வழிகாட்டிப்பலகையை இலக்காகக் கொள்ளக் கூடாது.</li>
+            <li>அல்லாஹ்வை மக்கள் மறந்து பயணிக்கும் போது அல்லாஹ்வுக்காக உதவுபவர்கள் இந்த சமூகத்தில் யார்? இந்தக் கேள்விக்குப் பதிலை மனங்களில் பதித்துப் பயணியுங்கள். அல்லாஹ் அருள்புரிவானாக!</li>
+          </ol>
+        </div>
+
+        <div class="arabic" style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+          اللَّهُ<span class="gh">مَّ</span> اغْفِرْ لِلْمُسْلِمِينَ وَالْمُسْلِمَاتِ، وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ، الْأَحْيَ<span class="md">آ</span>ءِ مِنْهُمْ وَالْأَمْوَاتِ، إِ<span class="gh">نَّ</span>كَ سَمِيعُ الدَّعَوَاتِ، يَا قَاضِيَ الْحَاجَاتِ.<br>
+          اللَّهُ<span class="gh">مَّ</span> رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَ<span class="ql">بْ</span> لَنَا مِ<span class="gh">ن لَّ</span>دُ<span class="ik">نكَ</span> رَحْمَةً ۚ إِ<span class="gh">نَّ</span>كَ أَ<span class="ik">نتَ</span> الْوَهَّابُ.<br>
+          اللَّهُ<span class="gh">مَّ</span> آتِنَا فِي الدُّنْيَا حَسَنَ<span class="gh">ةً وَ</span>فِي الْآخِرَةِ حَسَنَ<span class="gh">ةً وَ</span>قِنَا عَذَابَ ال<span class="gh">نَّ</span>ارِ.<br>
+          عِبَادَ اللَّهِ، إِ<span class="gh">نَّ</span> اللَّهَ يَأْمُرُ بِالْعَ<span class="ql">دْ</span>لِ وَالْإِحْسَانِ وَإِيتَ<span class="md">آ</span>ءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَ<span class="md">آ</span>ءِ وَالْمُ<span class="ik">نكَ</span>رِ وَالْبَغْيِ ۚ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ.<br>
+          فَاذْكُرُوا اللَّهَ يَذْكُرْكُمْ، وَاشْكُرُوهُ عَلَى نِعَمِهِ يَزِ<span class="ql">دْ</span>كُمْ، وَلَذِكْرُ اللَّهِ أَكْبَرُ، وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ. وَأَقِمِ الصَّلَاةَ.
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <button class="nav-btn" id="prevBtn" onclick="stepTab(-1)">← முந்தைய Tab</button>
+      <button class="nav-btn primary" id="nextBtn" onclick="stepTab(1)">அடுத்த Tab →</button>
+    </div>
+  </main>
+
+  <script>
+    let currentTab = 0;
+    let currentSize = 16;
+    const totalTabs = 6;
+
+    function openTab(idx) {
+      currentTab = idx;
+      document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+      btns[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      document.getElementById('prevBtn').disabled = (idx === 0);
+      document.getElementById('nextBtn').disabled = (idx === totalTabs - 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepTab(delta) {
+      const next = currentTab + delta;
+      if (next >= 0 && next < totalTabs) openTab(next);
+    }
+
+    function changeFont(delta) {
+      currentSize = Math.min(24, Math.max(13, currentSize + delta));
+      document.documentElement.style.setProperty('--font-size', currentSize + 'px');
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+    }
+
+    openTab(0);
+  </script>
+</body>
+</html>
