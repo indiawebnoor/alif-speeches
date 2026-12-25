@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ஷியா — வரலாறு & கோட்பாட்டுத் தெளிவு | Camp Hudha 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --quran-bg: #1c1917;
+      --quran-border: #d97706;
+      --hadith-bg: #172554;
+      --hadith-border: #3b82f6;
+      --warn-bg: rgba(239, 68, 68, 0.12);
+      --warn-border: #ef4444;
+      --font-size: 16px;
+    }
+
+    body.light-mode {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --quran-bg: #fffbeb;
+      --quran-border: #d97706;
+      --hadith-bg: #eff6ff;
+      --hadith-border: #2563eb;
+      --warn-bg: #fef2f2;
+      --warn-border: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Anek Tamil', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: var(--font-size);
+      line-height: 1.7;
+      padding-bottom: 60px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .title-group h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+
+    .title-group p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-ctrl {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ctrl:active { transform: scale(0.95); }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 36px 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Anek Tamil', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    #searchInput:focus { border-color: var(--accent); }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Filter Pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 760px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Accordion Cards */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .qa-card[open] {
+      border-color: var(--accent);
+    }
+
+    .qa-card summary {
+      list-style: none;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.02em;
+      user-select: none;
+    }
+
+    .qa-card summary::-webkit-details-marker { display: none; }
+
+    .q-num {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .q-text { flex: 1; }
+
+    .chevron {
+      color: var(--accent);
+      font-size: 0.9rem;
+      transition: transform 0.2s;
+      margin-top: 3px;
+    }
+
+    .qa-card[open] .chevron { transform: rotate(180deg); }
+
+    .qa-body {
+      padding: 4px 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qa-body h3 {
+      font-size: 0.98em;
+      color: var(--accent);
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+
+    .qa-body p { margin-bottom: 10px; }
+
+    .qa-body ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .qa-body li { margin-bottom: 6px; }
+
+    /* Quran & Hadith Blocks */
+    .quran-box {
+      background: var(--quran-bg);
+      border-left: 4px solid var(--quran-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.45em;
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hadith-box {
+      background: var(--hadith-bg);
+      border-left: 4px solid var(--hadith-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+    }
+
+    .ref {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      background: var(--bg);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-header">
+    <div class="top-row">
+      <div class="title-group">
+        <h1>ஷியா — வரலாறு & கோட்பாட்டுத் தெளிவு</h1>
+        <p>Camp Hudha 2026 • Live Q&A Stage Notes</p>
+      </div>
+      <div class="controls">
+        <button class="btn-ctrl" onclick="changeFont(-1)" title="Decrease Font">A-</button>
+        <button class="btn-ctrl" onclick="changeFont(1)" title="Increase Font">A+</button>
+        <button class="btn-ctrl" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">☀️</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="கேள்வி தேடவும்... (எ.கா: முத்ஆ, கதீர், பஞ்சா, ஈரான், சிரியா)" oninput="filterCards()" />
+      <button class="clear-btn" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+
+    <div class="pills">
+      <button class="pill active" onclick="setCategory('all', this)">அனைத்தும் (15)</button>
+      <button class="pill" onclick="setCategory('aqeedah', this)">கொள்கை</button>
+      <button class="pill" onclick="setCategory('history', this)">வரலாறு</button>
+      <button class="pill" onclick="setCategory('muharram', this)">முஹர்ரம்</button>
+      <button class="pill" onclick="setCategory('current', this)">நடப்பு 2026</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-bar">
+      <span id="countLabel">15 கேள்விகள்</span>
+      <a href="#" onclick="collapseAll(event)" style="color:var(--accent); text-decoration:none; font-weight:600;">அனைத்தையும் மூடு</a>
+    </div>
+
+    <!-- Q1 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">01</span><span class="q-text">அஹ்லுஸ்ஸுன்னாவினரும் ஷியாக்களும் எதில் வேறுபடுகின்றனர்?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <p>முக்கிய 5 அடிப்படைக் கொள்கைகளில் வேறுபடுகின்றனர்: <strong>அஹ்லுல் பைத், இமாமத், குர்ஆன், சஹாபாக்கள், தகிய்யா.</strong></p>
+
+        <h3>1. அஹ்லுல் பைத்</h3>
+        <ul>
+          <li><strong>ஷியாக்கள்:</strong> அலி, ஹஸன், ஹுஸைன் மற்றும் ஹுஸைன் (ரலி) சந்ததியினர் மட்டுமே அஹ்லுல் பைத். நபி (ஸல்) அவர்களின் மனைவிமார்கள், சிறிய தந்தையர்கள் அஹ்லுல் பைத் அல்ல. ஆட்சியும் மார்க்க அதிகாரமும் இவர்களுக்கு மட்டுமே.</li>
+          <li><strong>அஹ்லுஸ்ஸுன்னா:</strong> நபி (ஸல்) அவர்களின் மனைவியர், பிள்ளைகள், சிறிய தந்தை குடும்பத்தினர் அனைவரும் அஹ்லுல் பைத். சிறப்பு என்பது குடும்பத்தால் மட்டுமல்ல, ஈமான் & இபாதத்தால் அமையும் (அபூலஹபும் நபியின் குடும்பம்தான்).</li>
+        </ul>
+
+        <h3>2. குர்ஆன்</h3>
+        <ul>
+          <li>குர்ஆன் பாதுகாக்கப்படவில்லை, மூன்றில் இரண்டு பகுதி நீக்கப்பட்டுவிட்டது என அவர்களின் மூல நூல்களில் (<em>அல்-காஃபி</em>, <em>ஃபஸ்லுல் கிதாப்</em>) கூறப்படுகிறது.</li>
+          <li>முழுமையான குர்ஆனின் மறைமுக விளக்கம் இமாம்களிடம் மட்டுமே உள்ளது; இறுதி இமாம் மஹ்தி முழு குர்ஆனைக் கொண்டுவருவார் என நம்புகின்றனர்.</li>
+        </ul>
+        <div class="quran-box">
+          <div class="arabic">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</div>
+          <p>நிச்சயமாக நாம்தான் இவ்வேதத்தை இறக்கி வைத்தோம்; நிச்சயமாக நாமே அதன் பாதுகாவலனாகவும் இருக்கின்றோம். <span class="ref">— குர்ஆன் 15:9</span></p>
+        </div>
+
+        <h3>3. சஹாபாக்கள்</h3>
+        <p>விரல் விட்டு எண்ணக்கூடிய சிலரைத் தவிர ஏனைய சஹாபாக்கள் முர்தத் ஆகிவிட்டனர் என்கின்றனர். அபூபக்கர், உமர், உஸ்மான் (ரலி) ஆகியோரைத் தினசரி சபிக்கின்றனர்.</p>
+
+        <h3>4. தகிய்யா</h3>
+        <p>மனதில் ஒன்றை வைத்துக்கொண்டு வெளிப்படையாகப் பொய் பேசுவதை மார்க்க அடிப்படையாகக் கொண்டுள்ளனர்.</p>
+      </div>
+    </details>
+
+    <!-- Q2 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">02</span><span class="q-text">ஷியாக்களின் முக்கிய பிரிவுகள் என்னென்ன?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>12 இமாம்கள் கோட்பாடு (இஸ்னா அஷரிய்யா — பெரும்பான்மை):</strong> அலி (ரலி) முதல் இமாம்; 11-வது ஹஸன் அல்-அஸ்கரி; 12-வது முஹம்மது இப்னு ஹஸன் மஹ்தி (ஆயிரம் ஆண்டுகளுக்கு மேலாக மறைவாக இருப்பதாகவும், இறுதிக் காலத்தில் வெளிப்படுவார் என்றும் நம்புகின்றனர்). சவக்குடீரங்களை வழிபடுதல், இமாம்களுக்கு நேர்ச்சை செய்தல் இவர்களிடம் உண்டு. இமாம்கள் ஜிப்ரீல், மீகாயீல் மற்றும் நபிமார்களை விடச் சிறந்தவர்கள் என கொமேனி தனது நூலில் எழுதியுள்ளார்.</li>
+          <li><strong>7 இமாம்கள் (இஸ்மாயிலிகள் / போராக்கள்):</strong> ஜஅஃபர் சாதிக்கின் மூத்த மகன் இஸ்மாயிலை ஏற்றவர்கள். இந்தியாவின் வட மாநிலங்களில் உள்ள போராக்கள் இந்தப் பிரிவினர்.</li>
+          <li><strong>5 இமாம்கள் (பழைய/மிதவாத ஸைதிகள்):</strong> ஜைனுல் ஆபிதீனின் மகன் ஸைதை 5-வது இமாமாக ஏற்றவர்கள். பாரம்பரிய ஸைதிகள் சஹாபாக்களை ஏசுவதில்லை, இமாம்களுக்குப் புனிதத்துவம் கற்பிப்பதில்லை. (யமனில் வாழ்கின்றனர்).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q3 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">03</span><span class="q-text">ஷியாக்கள் முஸ்லிம்களா? பின்னால் தொழுவது, அறுத்த மாமிசம், திருமணம் கூடுமா?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>குஃப்ர் நிலை:</strong> சஹாபாக்களை காஃபிர்கள் என்று கூறுபவர், அபூபக்கர் & உமர் (ரலி) ஆகியோரை வெறுத்துச் சபிப்பவர், அலி/இமாம்களிடம் உதவி தேடுபவர் (ஷிர்க்), குர்ஆன் மாற்றப்பட்டது என நம்புபவர் இஸ்லாத்தை விட்டு வெளியேறியவராவார். இவர்களுடன் தொழுவது, திருமணம் செய்வது, அறுத்ததை உண்பது கூடாது.</li>
+          <li><strong>சாதாரண ஷியாக்கள் (அவாம்):</strong> தன்னை ஷியா என்று கூறினாலும், அபூபக்கரையும் உமரையும் நேசித்து சஹாபாக்கள் மீது நன்மதிப்பு கொண்டிருந்தால் அவர் காஃபிர் ஆக மாட்டார்.</li>
+        </ul>
+        <div class="hadith-box">
+          <p><strong>ஷைக் இப்னு பாஸ் (ரஹ்):</strong> "அல்லாஹ் அல்லாதவர்களிடம் பிரார்த்தனை மற்றும் உதவி தேடும் இணைவைப்பாளர்களுக்குப் பின்னால் தொழுவது கூடாது... அஹ்லுல் பைத்தைப் பற்றி மிகைப்படுத்தும் இமாம்களுக்குப் பின்னால் தொழக் கூடாது; அவ்வாறு தெரியாத முஸ்லிம்களுக்குப் பின்னால் தொழுவது ஆகுமானது."</p>
+          <span class="ref">— Fataawa Ibn Baaz (2/396, 12/107) | IslamQA #22033, #20093</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- Q4 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">04</span><span class="q-text">ஷியாக்களின் இமாமத் கொள்கை — "12 ஆட்சித்தலைவர்கள்" ஹதீஸின் விளக்கம் என்ன?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>ஷியா நம்பிக்கை:</strong> தலைமை அலி (ரலி) மற்றும் அவரின் சந்ததிக்கு மட்டுமே. இமாம்கள் தவறிழைக்காதவர்கள் (மஃஸூம்), பூமியில் அல்லாஹ்வின் பிரதிநிதிகள்.</li>
+          <li><strong>அஹ்லுஸ்ஸுன்னா நம்பிக்கை:</strong> இமாம்கள் என்பது கல்வியால் உயரும் அறிஞர்கள்; பரம்பரை உரிமையல்ல; தவறுக்கு அப்பாற்பட்டவர்களும் அல்ல.</li>
+        </ul>
+        <div class="hadith-box">
+          <p><strong>புகாரி 7222 / முஸ்லிம் 3720 (ரஹ்மத், அத்தியாயம் 33):</strong> ஜாபிர் பின் சமுரா (ரலி) அறிவிக்கிறார்கள்: "இஸ்லாம், பன்னிரண்டு ஆட்சித் தலைவர்கள் வரை வலிமையானதாக இருந்துவரும்... அவர்கள் அனைவரும் <strong>குறைஷியராக</strong> இருப்பார்கள்."</p>
+        </div>
+        <h3>நமது 3 மறுப்புகள்:</h3>
+        <ul>
+          <li>ஹதீஸ் <strong>"குறைஷிகள்"</strong> என்கிறது; "பனூ ஹாஷிம்" என்றோ "அலி சந்ததி" என்றோ கூறவில்லை.</li>
+          <li>அந்த 12 தலைவர்களின் காலத்தில் இஸ்லாம் <strong>ஆட்சி அதிகாரத்துடனும் வலிமையுடனும்</strong> இருக்கும். ஆனால் ஷியாக்களின் 12 இமாம்களில் அலி, ஹஸன் (ரலி) தவிர மற்றவர்களுக்கு ஆட்சி அதிகாரமே இருக்கவில்லை.</li>
+          <li>அஹ்லுல் பைத்தின் உண்மையான இமாம்களே அபூபக்கர், உமர் (ரலி) ஆகியோரின் தலைமையை ஏற்றுக்கொண்டனர்.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q5 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">05</span><span class="q-text">நவீன ஷியாக்கள் சஹாபாக்களை ஏசுவதையும், குர்ஆன் மாற்றத்தையும் மறுக்கிறார்களே?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>மூல நூல்கள் மாற்றப்படவில்லை:</strong> <em>அல்-காஃபி</em>, <em>ஃபஸ்லுல் கிதாப்</em> போன்ற அவர்களின் அதிகாரப்பூர்வ நூல்களில் குர்ஆன் மாற்றப்பட்டது மற்றும் சஹாபாக்கள் முர்தத் ஆனார்கள் என்ற செய்திகள் இன்றும் நீக்கப்படாமல் உள்ளன.</li>
+          <li><strong>தகிய்யா:</strong> பெரும்பான்மை முஸ்லிம்களின் முன்னால் உண்மையான கொள்கையை மறைத்து இனிமையாகப் பேசுவதை அவர்கள் மார்க்கக் கடமையாகக் கருதுகின்றனர்.</li>
+          <li><strong>நடைமுறை:</strong> அன்னை ஆயிஷா (ரலி) மீது அவதூறு கூறுவது, இமாம்களிடம் பிரார்த்திப்பது, சிரியா & ஈராக்கில் சுன்னிகளுக்கு எதிராகச் செயல்பட்டது ஆகியவை இன்றும் தொடர்கின்றன.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q6 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">06</span><span class="q-text">தகிய்யா மற்றும் முத்ஆ (தற்காலிகத் திருமணம்) — இஸ்லாமிய நிலைப்பாடு என்ன?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <h3>தகிய்யா (Taqiyyah)</h3>
+        <div class="quran-box">
+          <div class="arabic">مَن كَفَرَ بِاللَّهِ مِن بَعْدِ إِيمَانِهِ إِلَّا مَنْ أُكْرِهَ وَقَلْبُهُ مُطْمَئِنٌّ بِالْإِيمَانِ</div>
+          <p>உள்ளம் ஈமானால் அமைதி கொண்டிருக்கும் நிலையில் உயிருக்கு ஆபத்தான நிர்ப்பந்தத்திற்கு ஆளானவரைத் தவிர... <span class="ref">— குர்ஆன் 16:106</span></p>
+        </div>
+        <p>அஹ்லுஸ்ஸுன்னாவில் இது உயிருக்கு ஆபத்தான நிர்ப்பந்த விதிவிலக்கு மட்டுமே. ஆனால் ஷியாக்கள் சாதாரண சூழலிலும் முஸ்லிம்களிடம் பொய் பேச இதை அடிப்படைக் கொள்கையாக்கிவிட்டனர்.</p>
+
+        <h3>முத்ஆ (தவணை முறைத் திருமணம்)</h3>
+        <p>ஆரம்ப காலத்தில் தற்காலிகமாக அனுமதிக்கப்பட்டு, பின்னர் மறுமை நாள் வரை நிரந்தரமாகத் தடை செய்யப்பட்டுவிட்டது.</p>
+        <div class="hadith-box">
+          <p><strong>முஸ்லிம் 2730 (ரஹ்மத்) / சர்வதேச எண் 1406:</strong> மக்கா வெற்றியின்போது நபி (ஸல்) கூறினார்கள்: "மக்களே! நான் 'அல்முத்ஆ' திருமணத்திற்கு அனுமதியளித்திருந்தேன். (இப்போது) அல்லாஹ் அத்திருமணத்திற்கு <strong>மறுமை நாள்வரைத் தடை விதித்துவிட்டான்</strong>."</p>
+          <p style="margin-top:8px;"><strong>புகாரி 4216 (ரஹ்மத்):</strong> <strong>அலீ (ரலி)</strong> அறிவிக்கிறார்கள்: "கைபர் போரின்போது நபி (ஸல்) அவர்கள் முத்ஆ திருமணத்திற்கும், நாட்டுக் கழுதை இறைச்சிக்கும் தடை விதித்தார்கள்."</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Q7 -->
+    <details class="qa-card" data-cat="aqeedah">
+      <summary><span class="q-num">07</span><span class="q-text">ஒரே அல்லாஹ், நபி, கிப்லா — நம்மால் ஏன் ஒன்றுபட முடியாது?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <p>வெளித்தோற்ற ஒற்றுமை போதாது; அடிப்படை அகீதா (கொள்கை) ஒன்றாக இருக்க வேண்டும். நாம் வேறுபடும் 5 அடிப்படைகள்:</p>
+        <ul>
+          <li>குர்ஆன் பாதுகாப்பை மறுப்பது & மூன்றில் இரண்டு மட்டுமே உள்ளது என்பது.</li>
+          <li>சஹாபாக்கள் முர்தத் ஆனார்கள் என்று கூறி சுன்னாவை/ஹதீஸைப் புறக்கணிப்பது.</li>
+          <li>அபூபக்கர், உமர், உஸ்மான் (ரலி) ஆகியோரை வெறுத்துச் சபிப்பது.</li>
+          <li>அன்னை ஆயிஷா (ரலி) மீது அவதூறு கூறுவது.</li>
+          <li>அல்லாஹ் அல்லாதவர்களிடம் பிரார்த்தனை & உதவி தேடுவது (ஷிர்க்).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q8 -->
+    <details class="qa-card" data-cat="history">
+      <summary><span class="q-num">08</span><span class="q-text">ஷியாக்களின் தோற்றம் & விலாயத் அல்-ஃபகீஹ் (1979)</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>துவக்கம்:</strong> உஸ்மான் (ரலி) ஆட்சியின் பிற்பகுதியில் யூதரான <strong>அப்துல்லாஹ் இப்னு சபா</strong> மற்றும் பாரசீக மஜூஸிகள் இஸ்லாத்தை உள்ளிருந்து உடைக்கக் குழப்பம் விளைவித்தனர். உஸ்மான் (ரலி) கொலை, அதைத் தொடர்ந்து ஜமல் & சிஃப்பீன் போர்கள் நடந்தன.</li>
+          <li><strong>ஷீஅத்து அலி:</strong> அரசியல் குழுவாகத் தொடங்கிய இது, "அலி கடவுளின் அவதாரம்" என்ற கொள்கையாக மாற்றப்பட்டது. அலி (ரலி) இதைச் சொன்னவர்களைத் தண்டித்தார்கள். கர்பலா நிகழ்வுக்குப் பின் இது மதப் பிரிவாக வலுவடைந்தது (இன்று உலக முஸ்லிம்களில் ~10%).</li>
+          <li><strong>விலாயத் அல்-ஃபகீஹ் (1979):</strong> 12-வது இமாம் மஹ்தி வரும்வரை சமூகத்தை வழிநடத்த ஷியா அறிஞர்களில் தேர்ந்தெடுக்கப்படும் ஒருவருக்கு மார்க்க & அரசியல் இறுதி அதிகாரம் வழங்கும் கோட்பாட்டை ஆயத்துல்லாஹ் கொமேனி 1979 ஈரான் புரட்சியில் உருவாக்கினார். (பல ஷியா அறிஞர்களே இதை மறுக்கின்றனர்).</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q9 -->
+    <details class="qa-card" data-cat="history">
+      <summary><span class="q-num">09</span><span class="q-text">கதீர் கும் (மவ்லா ஹதீஸ்) & அபூபக்கர், உமர், உஸ்மான் (ரலி)க்கு அலி செய்த பைஅத்</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <div class="hadith-box">
+          <div class="arabic">مَنْ كُنْتُ مَوْلَاهُ فَعَلِيٌّ مَوْلَاهُ</div>
+          <p>"நான் எவருக்கு மவ்லாவோ (உற்ற நண்பரோ/நேசரோ), அவருக்கு அலியும் மவ்லா ஆவார்." <span class="ref">— திர்மிதி 3713 / முஸ்னத் அஹ்மத்</span></p>
+        </div>
+        <p><strong>பொருள்:</strong> யமனிலிருந்து திரும்பியபோது சில தோழர்களுடன் ஏற்பட்ட மனக்கசப்பை நீக்கி, அலி (ரலி) மீது நேசம் கொள்ளுமாறு நபி (ஸல்) அறிவுறுத்தினார்கள். அரபியில் 'மவ்லா' என்பது நேசர்/உதவியாளர் என்பதே தவிர 'கலீஃபா' அல்ல.</p>
+        <h3>அலி (ரலி) விருப்பத்துடன் செய்த பைஅத்:</h3>
+        <p>அலி (ரலி) எந்த நிர்ப்பந்தமும் இன்றி மூன்று கலீஃபாக்களுக்கும் பைஅத் செய்து, அவர்களின் ஆட்சியில் ஆலோசகராகவும் நீதிபதியாகவும் பணியாற்றினார்கள்.</p>
+        <div class="hadith-box">
+          <p><strong>புகாரி 3671:</strong> முஹம்மத் பின் ஹனஃபிய்யா (ரஹ்) தம் தந்தை அலீ (ரலி) அவர்களிடம், "நபி (ஸல்) அவர்களுக்குப் பின் மக்களில் சிறந்தவர் யார்?" என்று கேட்டபோது, <strong>"அபூபக்ர், பிறகு உமர்"</strong> என்றார்கள். "பிறகு நீங்கள்தானே?" என்றபோது, "நான் முஸ்லிம்களில் ஒருவன்; அவ்வளவுதான்" என்றார்கள்.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Q10 -->
+    <details class="qa-card" data-cat="history">
+      <summary><span class="q-num">10</span><span class="q-text">ஜமல், சிஃப்பீன் போர்கள் & அலி (ரலி) vs முஆவியா (ரலி) — சுன்னிகளின் நிலைப்பாடு</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <p><strong>அடிப்படைக் கொள்கை: நாவடக்கம் (அல்-இம்ஸாக்).</strong> சஹாபாக்களின் போர்களைத் தோண்டி யாரையும் குறை கூறாமல், அனைவருக்காகவும் பாவமன்னிப்புக் கோருவதே அஹ்லுஸ்ஸுன்னா வழி.</p>
+        <div class="quran-box">
+          <div class="arabic">رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا</div>
+          <p>எங்கள் இறைவனே! எங்களையும், ஈமானில் முந்திய எங்கள் சகோதரர்களையும் மன்னிப்பாயாக! எங்கள் இதயங்களில் பகையை ஆக்காதிருப்பாயாக! <span class="ref">— குர்ஆன் 59:10</span></p>
+        </div>
+        <ul>
+          <li><strong>உமர் பின் அப்துல் அஜீஸ் (ரஹ்):</strong> "அல்லாஹ் என் கரங்களை அந்த இரத்தத்திலிருந்து பாதுகாத்த நிலையில், என் நாவை அதில் நனைக்க விரும்பவில்லை."</li>
+          <li><strong>அபூ சுர்ஆ அர்-ராஸி (ரஹ்):</strong> சஹாபாக்களை விமர்சிப்பவர்களின் நோக்கம் குர்ஆன்-சுன்னாவின் சாட்சிகளைச் சிதைப்பதே.</li>
+          <li><strong>அலி vs முஆவியா (ரலி):</strong> இருவரும் இஜ்திஹாத் செய்தனர். <strong>அலி (ரலி)</strong> சட்டப்பூர்வ கலீஃபாவாகவும் சத்தியத்திற்கு மிக நெருக்கமானவராகவும் இருந்தார் (2 நன்மைகள்). <strong>முஆவியா (ரலி)</strong> கிலாஃபத் ஆசைக்காக அல்ல, உஸ்மான் (ரலி) கொலைக்கு உடனடித் தண்டனை கோரி இஜ்திஹாத் செய்தார் (1 நன்மை). இருவருக்கும் <em>ரலியல்லாஹு அன்ஹுமா</em> கூறுவோம்.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q11 -->
+    <details class="qa-card" data-cat="history">
+      <summary><span class="q-num">11</span><span class="q-text">கைபர் கோட்டைக் கதவை அலி (ரலி) ஒரு கையில் தூக்கினாரா? & நவாசிப் முத்திரை</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <h3>கைபர் கோட்டைக் கதவு</h3>
+        <div class="hadith-box">
+          <p><strong>புகாரி 4210 (ஸஹீஹ்):</strong> நபி (ஸல்) அவர்கள் "அல்லாஹ்வையும் அவனது தூதரையும் நேசிக்கும் ஒருவரிடம் நாளை கொடியைத் தருவேன்; அல்லாஹ் அவர் மூலம் வெற்றியளிப்பான்" என்று கூறி, அலி (ரலி) அவர்களின் கண்வலியைக் குணப்படுத்திக் கொடியை வழங்கினார்கள்.</p>
+        </div>
+        <div class="warn-box">
+          <p><strong>கவனம்:</strong> "அலி (ரலி) கைபர் கோட்டையின் கதவைப் பெயர்த்து ஒரு கையில் தூக்கினார்; அதை 40/70 பேரால் தூக்க முடியவில்லை" என்ற செய்தி <strong>ஆதாரப்பூர்வமானதல்ல (பலவீனமானது)</strong>.</p>
+        </div>
+        <h3>நவாசிப் (Naasibis) முத்திரை</h3>
+        <p>அஹ்லுல் பைத்தை வெறுப்பவர்களே நவாசிப்கள். <strong>இப்னு தைமிய்யா (ரஹ்):</strong> அஹ்லுஸ்ஸுன்னாவினர் அஹ்லுல் பைத்தை நேசிக்கின்றனர்; சஹாபாக்களை வெறுக்கும் ராஃபிளாக்களையும், அஹ்லுல் பைத்தை வெறுக்கும் நவாசிப்களையும் ஆகிய இரு எல்லைகளையும் நிராகரிக்கின்றனர். <em>(Al-Aqeedah al-Waasitiyyah)</em></p>
+      </div>
+    </details>
+
+    <!-- Q12 -->
+    <details class="qa-card" data-cat="muharram">
+      <summary><span class="q-num">12</span><span class="q-text">தமிழ்நாட்டில் முஹர்ரம்: பஞ்சா, புலி வேடம், தீ மிதித்தல், ஹுசைன் நியாஸ் — மார்க்கத் தீர்ப்பு</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>துக்கமும் மாரடிப்பும் (ஹராம்/பித்அத்):</strong> ஹுசைன் (ரலி) ஷஹாதத் நமக்கும் துயரமே; ஆனால் கறுப்பு உடை, மாரடிப்பு நபிவழிக்கு எதிரானது.</li>
+        </ul>
+        <div class="hadith-box">
+          <p><strong>புகாரி 1294:</strong> "கன்னங்களில் அறைந்து கொள்பவரும், ஆடைகளைக் கிழித்துக் கொள்பவரும், அறியாமைக் காலத்து (ஒப்பாரி) வார்த்தைகளைப் பேசுபவரும் நம்மைச் சார்ந்தவர் அல்லர்."</p>
+        </div>
+        <ul>
+          <li><strong>பஞ்சா, புலி வேடம், தீ மிதித்தல் & நியாஸ் (ஷிர்க் & அந்நியச் சடங்கு):</strong> புலி வேடம், தீ மிதித்தல் ஆகியவை பிற மத நாட்டார் வழிபாடுகளிலிருந்து நுழைந்தவை. பஞ்சா, தர்ஹா அல்லது ஹுசைன் (ரலி) பெயரில் நேர்ச்சை செய்வதும், <em>ஹுசைன் நியாஸ்</em> படைப்பதும் அல்லாஹ் அல்லாதவர்களுக்கு நேர்ச்சை செய்யும் <strong>பெரும் ஷிர்க்</strong> (குர்ஆன் 2:173).</li>
+          <li><strong>சலஃப் வழிமுறை:</strong> முஹர்ரம் புனித மாதம் (குர்ஆன் 9:36). திருமணம் உள்ளிட்ட நற்காரியங்களுக்குத் தடையல்ல. இதன் ஒரே சிறப்பான வணக்கம் <strong>முஹர்ரம் 9 & 10 (ஆஷூரா) நோன்பு</strong> மட்டுமே.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q13 -->
+    <details class="qa-card" data-cat="muharram">
+      <summary><span class="q-num">13</span><span class="q-text">"யா அலி மத்த்", "பஞ்சதன் பாக்", "தொழுகை தேவையில்லை" & ஷியா பாடல்கள்</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>"யா அலி மத்த்" & பஞ்சதன் பாக் (பெரும் ஷிர்க்):</strong> மரணித்துவிட்ட அலி, ஃபாத்திமா, ஹஸன், ஹுசைன் (ரலி) ஆகியோரிடம் உதவி தேடுவது (இஸ்திகாஸா) பெரும் ஷிர்க். <em>"அல்லாஹ்வையன்றி உங்களுக்குப் பதிலளிக்க முடியாதவர்களை அழைக்காதீர்கள்" (குர்ஆன் 46:5).</em></li>
+          <li><strong>"அலியை நேசித்தால் தொழுகை தேவையில்லை":</strong> அலி (ரலி) அவர்களே ஃபஜ்ர் தொழுகைக்காகப் பள்ளிவாசலுக்குச் சென்றபோதுதான் தாக்கப்பட்டு ஷஹீதானார்கள். தொழுகையை விட்டுவிட்டு அலியை நேசிப்பதாகக் கூறுவது இஸ்லாத்தின் அடிப்படைக்கே எதிரானது.</li>
+          <li><strong>ஷியா பாடல்கள் (நவ்ஹா/மன்கபத்):</strong> இசை மற்றும் சோகத்தின் போர்வையில் ரீல்ஸ்கள் வழியாக ஷிர்க்கான வார்த்தைகளும் சஹாபாக்கள் மீதான வெறுப்பும் இளைஞர்கள் உள்ளத்தில் விதைக்கப்படுகின்றன.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q14 -->
+    <details class="qa-card" data-cat="current">
+      <summary><span class="q-num">14</span><span class="q-text">சிரியா, ஈராக் படுகொலைகள் & தெஹ்ரானில் சுன்னி பள்ளிவாசல் தடை (Hard Facts)</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <h3>1. சிரியாவில் 'குத்ஸ்' படை (IRGC) & காஸிம் சுலைமானி</h3>
+        <ul>
+          <li>பஷார் அல்-அசாதின் ஆட்சியைக் காக்க குத்ஸ் படைத் தளபதி <strong>காஸிம் சுலைமானி</strong> களமிறங்கினார். லெபனான் ஹிஸ்புல்லா, ஆப்கான் <em>லிவா ஃபாத்திமிய்யூன்</em>, பாகிஸ்தான் <em>லிவா ஜைனபிய்யூன்</em> மற்றும் ஈராக் ஷியா படைகளைக் கொண்டுவந்தார்.</li>
+          <li>2016 அலெப்போ முற்றுகையில் வெளியேறிய அப்பாவி சுன்னி மக்கள் மீது தாக்குதல் நடத்தப்பட்டதை ஐ.நா. மனித உரிமைகள் அமைப்பு பதிவு செய்துள்ளது.</li>
+          <li>அசாதின் ஆட்சிக்காக ஈரான் ஆண்டுக்கு <strong>$6 பில்லியன்</strong> செலவிட்டதாக ஐ.நா. தூதர் ஸ்டெஃபன் டி மிஸ்துரா மதிப்பிட்டுள்ளார்.</li>
+        </ul>
+        <h3>2. ஈராக்கில் ஷியா ஆயுதக் குழுக்கள்</h3>
+        <ul>
+          <li>IRGC உருவாக்கிய <strong>9-வது பத்ர் படைப்பிரிவு</strong> (தலைவர் அபூ மஹ்தி அல்-முஹந்திஸ் — 2020-இல் சுலைமானியுடன் கொல்லப்பட்டவர்) மற்றும் PMF படைகள் ஈராக்கின் சுன்னிப் பகுதிகளில் பெரும் அழிவுகளை அரங்கேற்றின.</li>
+        </ul>
+        <h3>3. தெஹ்ரானில் சுன்னிகளின் நிலை (புள்ளிவிவரம்)</h3>
+        <ul>
+          <li>ஈரான் மக்கள் தொகையில் <strong>8%–10% (70–85 இலட்சம்)</strong> சுன்னிகள்.</li>
+          <li>தெஹ்ரானில் மட்டும் சுமார் <strong>10 இலட்சம் (1 Million) சுன்னிகள்</strong> வசிக்கின்றனர்; ஆனால் <strong>0 அதிகாரப்பூர்வப் பள்ளிவாசல்கள்</strong>. யூதர் & கிறிஸ்தவர்களுக்கு வழிபாட்டுத் தலங்கள் உள்ள நிலையில், சுன்னிகளின் வாடகை நமாஸ்கானாக்கள் மற்றும் ஈத் தொழுகைகள் தடுக்கப்பட்டதை சர்வதேச ஊடகங்கள் பதிவு செய்துள்ளன.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- Q15 -->
+    <details class="qa-card" data-cat="current">
+      <summary><span class="q-num">15</span><span class="q-text">ஈரான் இஸ்ரேலை எதிர்க்கிறதே & ஹமாஸ் உதவி பெறுகிறதே — நாம் ஏன் இப்போது பேச வேண்டும்?</span><span class="chevron">▼</span></summary>
+      <div class="qa-body">
+        <ul>
+          <li><strong>அநீதியை எதிர்ப்பது வேறு; இமாமாக ஏற்பது வேறு:</strong> அமெரிக்கா மற்றும் இஸ்ரேலின் அத்துமீறல் தாக்குதலும் அப்பாவி மக்கள் கொல்லப்படுவதும் கண்டிக்கப்பட வேண்டிய அநீதி. ஆனால் அதற்காகச் சஹாபாக்களைச் சபிக்கும், குர்ஆனைச் சந்தேகிக்கும் ஒரு சித்தாந்தத்தை <strong>உம்மத்தின் இமாமாக</strong> ஒருபோதும் ஏற்க முடியாது.</li>
+          <li><strong>தற்காப்பு ஒத்துழைப்பு (Tactical) vs கொள்கை ஒற்றுமை (Aqeedah):</strong> ஆக்கிரமிப்புக்கு எதிரான தற்காலிக அரசியல்/மனிதநேய நிலைப்பாடு என்பது "கொள்கையும் ஒன்றுதான்" என்ற அர்த்தத்தைத் தராது.</li>
+          <li><strong>இப்போது ஏன் பேச வேண்டும்?</strong> உணர்ச்சிகரமான இச்சூழலைப் பயன்படுத்தி சமூக வலைதளங்களில் "ஷியாக்களும் நாமும் ஒன்றுதான்" என்ற பிரச்சாரம் வேகமாகப் பரவுகிறது. வெறுப்பின்றி, கொள்கைத் தெளிவை இளைஞர்களுக்கு வழங்குவது இன்று அவசியம்.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="no-results" id="noResults">தேடிய வார்த்தைக்குப் பொருத்தமான கேள்வி இல்லை.</div>
+  </main>
+
+  <script>
+    let currentSize = 16;
+    let activeCat = 'all';
+
+    // Single-tap auto-collapse other accordions
+    const cards = document.querySelectorAll('.qa-card');
+    cards.forEach(card => {
+      card.addEventListener('toggle', () => {
+        if (card.open) {
+          cards.forEach(other => {
+            if (other !== card && other.open) other.open = false;
+          });
+          setTimeout(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 120);
+        }
+      });
+    });
+
+    function changeFont(delta) {
+      currentSize = Math.min(24, Math.max(13, currentSize + delta));
+      document.documentElement.style.setProperty('--font-size', currentSize + 'px');
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+    }
+
+    function setCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterCards();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterCards();
+    }
+
+    function collapseAll(e) {
+      e.preventDefault();
+      cards.forEach(c => c.open = false);
+    }
+
+    function filterCards() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearBtn').style.display = query ? 'block' : 'none';
+      let visible = 0;
+
+      cards.forEach(card => {
+        const catMatch = (activeCat === 'all' || card.dataset.cat === activeCat);
+        const textMatch = !query || card.textContent.toLowerCase().includes(query);
+        if (catMatch && textMatch) {
+          card.style.display = 'block';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('countLabel').textContent = visible + ' கேள்விகள்';
+      document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
