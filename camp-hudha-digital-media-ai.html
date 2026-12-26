@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Camp Hudha 2026 — Digital Media &amp; AI Stage Notes</title>
+  <title>டிஜிட்டல் மீடியா &amp; AI — Live Q&amp;A Stage Notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;500;600;700&family=Arima:wght@600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=VMlWJqqpjPzRRLcVq2g5FQYtlEjcRBO4zi6QmbEAHx3-Jmd6XRY9bWEYOkcybaeZveKm3OyDoZ9uNq1DovjK5P15YAelo1fxWLUv6SF7ZCijT15Xa_W3KunAobsPHhU15owVRde1LwnJFsGV-DgUMYpyRXZQcZEh_SM5tK4MQ9Hi4Qs2uWgNocud6i02G5p8GTV4Q2QdQgL0lpdVYeGVeuuZwOGQU0Mcp75un1iNunBuAJ2HTmpoBPJoPJrW6SNdzQYsU9G9-Uq8M1-uAZ2sRF_QL77jhmkE9y8tLnJztdtusmVanpN0YrN0YEXFcbupuJ7MsWzsqoOqv1HVeBgAQiL5k_u5nlu6QUtfA_ALU7Q" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=HwKMial6GCKwCdB8nv9tXRH4PeqGwXq0UbD0W20H2kDVCU1DRiUFyrGOOMEX2yGlYT5BGl5Ay7j6blVzsPJWp5shOazzKVECFiOHyYpz1AjFWAjORmQW0KAX4a4BHCHKFvxmlcKMWfSUavHzut11deCrTcl-aURqQuTLU8fIckbWX2L0_go3TTrYTVnEoztwoIZSQDTVEor2f5QEgGPbg0ILwMODgN_BUaxW7LASC6bnTXH-aSf683tjZCFFke0IgIMw8EDXmwhYaarZVMYDbUdYV8-h5cEBJyug_f_6z07cSvlY3rvZp-wp4iJ8v5JPld7OJ0cO9V4EffLvO1lHLbfYAFj_xw6QzmaXLXlzFlU" charset="UTF-8"></script><style>
     :root {
-      --font-scale: 1;
-      --bg: #0f1419;
-      --surface: #182028;
-      --surface-elevated: #202b36;
-      --border: #2c3a47;
-      --text: #f3f6f9;
-      --text-muted: #b7c4d0;
+      --font-scale: 1.05;
+      --bg: #0b1220;
+      --surface: #131d2e;
+      --surface-elevated: #1b283d;
+      --border: #24344d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
       --gold: #fbbf24;
-      --gold-bg: rgba(251, 191, 36, 0.18);
+      --gold-bg: rgba(251, 191, 36, 0.16);
       --danger: #f87171;
       --danger-bg: rgba(248, 113, 113, 0.14);
       --success: #34d399;
@@ -27,22 +29,22 @@
       --parchment-bg: #fdf6e3;
       --parchment-border: #d4a359;
       --parchment-text: #1c1917;
-      --parchment-sub: #44403c;
       --hadith-bg: #eef7f2;
       --hadith-border: #10b981;
       --hadith-text: #0f2922;
       --mark-bg: #fde047;
       --mark-text: #111827;
-      --shadow: 0 6px 20px rgba(0,0,0,0.35);
     }
 
     body.light-mode {
-      --bg: #f4f6f8;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-elevated: #f8fafc;
-      --border: #dbe3eb;
-      --text: #111827;
+      --border: #cbd5e1;
+      --text: #0f172a;
       --text-muted: #475569;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
       --accent: #0284c7;
       --accent-soft: rgba(2, 132, 199, 0.1);
       --gold: #b45309;
@@ -51,7 +53,6 @@
       --danger-bg: #fee2e2;
       --success: #059669;
       --success-bg: #d1fae5;
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
     * {
@@ -59,55 +60,59 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      padding: 0;
+      padding: 0 0 80px 0;
       background: var(--bg);
       color: var(--text);
       font-family: 'Anek Tamil', system-ui, -apple-system, sans-serif;
-      font-size: calc(20px * var(--font-scale));
+      font-size: calc(19px * var(--font-scale));
       line-height: 1.7;
       overflow-x: hidden;
-      padding-bottom: 80px;
     }
 
-    /* Sticky Top Stage Bar */
+    /* Sticky Top Header matching shia-qa.html */
     .stage-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 20, 25, 0.96);
+      background: rgba(11, 18, 32, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
+      padding: 12px 14px 12px 14px;
     }
 
     body.light-mode .stage-header {
       background: rgba(255, 255, 255, 0.96);
     }
 
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
     .header-top {
-      max-width: 760px;
-      margin: 0 auto 8px auto;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .brand-title {
       font-family: 'Arima', 'Anek Tamil', sans-serif;
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--gold);
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 1.15rem;
+      color: var(--emerald);
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .controls {
@@ -121,7 +126,7 @@
       background: var(--surface-elevated);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 6px 11px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -129,192 +134,190 @@
       font-family: inherit;
     }
 
-    .ctrl-btn:active {
-      transform: scale(0.95);
-    }
+    .ctrl-btn:active { transform: scale(0.95); }
 
-    /* Tabs */
-    .tab-bar {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      padding: 11px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
+    /* Search Input */
+    .search-box {
+      width: 100%;
       background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-box:focus {
+      border-color: var(--emerald);
+    }
+
+    .search-box::placeholder {
       color: var(--text-muted);
-      font-family: 'Arima', 'Anek Tamil', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
+    }
+
+    /* Filter Pills */
+    .filter-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
     }
 
-    .tab-btn.active {
-      background: var(--accent);
-      color: #0b1117;
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      flex-shrink: 0;
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    body.light-mode .tab-btn.active {
+    .filter-pill.active {
+      background: var(--emerald);
+      color: #06281e;
+      border-color: var(--emerald);
+    }
+
+    body.light-mode .filter-pill.active {
       color: #ffffff;
     }
 
     /* Main Container */
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 14px 14px 24px 14px;
     }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Quick Jump Chips */
-    .jump-strip {
+    /* Meta Row: Count & Collapse All */
+    .meta-row {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 12px 2px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 0 2px;
     }
 
-    .jump-strip::-webkit-scrollbar {
-      display: none;
+    .collapse-btn {
+      background: none;
+      border: none;
+      color: var(--emerald);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
     }
 
-    .jump-chip {
-      flex-shrink: 0;
-      text-decoration: none;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .jump-chip:active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    /* Section Card */
-    .card {
+    /* Accordion Q&A Items */
+    .qa-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 18px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 120px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .icon-badge {
-      width: 52px;
-      height: 52px;
       border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .qa-item.open {
+      border-color: var(--emerald);
+    }
+
+    .qa-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 15px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: 'Arima', 'Anek Tamil', sans-serif;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-family: 'Anek Tamil', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      min-width: 34px;
+      text-align: center;
+    }
+
+    .q-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
     }
 
-    .icon-badge svg {
-      width: 32px;
-      height: 32px;
+    .q-icon svg {
+      width: 22px;
+      height: 22px;
     }
 
-    .q-tag {
-      display: inline-block;
-      font-size: 0.72rem;
+    .q-title {
+      flex: 1;
+      font-size: calc(1.04rem * var(--font-scale));
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 6px;
+      line-height: 1.45;
     }
 
-    .q-tag.danger {
-      background: var(--danger-bg);
-      color: var(--danger);
+    .q-arrow {
+      flex-shrink: 0;
+      color: var(--emerald);
+      font-size: 0.85rem;
+      transition: transform 0.22s ease;
     }
 
-    .q-tag.success {
-      background: var(--success-bg);
-      color: var(--success);
+    .qa-item.open .q-arrow {
+      transform: rotate(180deg);
     }
 
-    .q-tag.gold {
-      background: var(--gold-bg);
-      color: var(--gold);
+    .qa-body {
+      display: none;
+      padding: 4px 16px 20px 16px;
+      border-top: 1px solid var(--border);
     }
 
-    h2.card-title {
-      font-family: 'Arima', 'Anek Tamil', sans-serif;
-      font-size: calc(1.32rem * var(--font-scale));
-      line-height: 1.4;
-      margin: 0;
-      color: var(--text);
+    .qa-item.open .qa-body {
+      display: block;
     }
 
+    /* Inner Typography & Rich Blocks */
     h3.subhead {
       font-family: 'Arima', 'Anek Tamil', sans-serif;
-      font-size: calc(1.12rem * var(--font-scale));
+      font-size: calc(1.08rem * var(--font-scale));
       color: var(--gold);
-      margin: 22px 0 10px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin: 18px 0 8px 0;
     }
 
-    p {
-      margin: 0 0 12px 0;
-    }
+    p { margin: 0 0 12px 0; }
+    ul, ol { margin: 0 0 14px 0; padding-left: 22px; }
+    li { margin-bottom: 9px; }
 
-    ul, ol {
-      margin: 0 0 14px 0;
-      padding-left: 22px;
-    }
-
-    li {
-      margin-bottom: 10px;
-    }
-
-    /* Highlighted Important Points */
-    mark, .hl {
+    mark {
       background: var(--mark-bg);
       color: var(--mark-text);
       padding: 1px 6px;
@@ -325,164 +328,149 @@
     .key-box {
       background: var(--accent-soft);
       border-left: 5px solid var(--accent);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 12px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .warn-box {
       background: var(--danger-bg);
       border-left: 5px solid var(--danger);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 12px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .gold-box {
       background: var(--gold-bg);
       border-left: 5px solid var(--gold);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 12px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .success-box {
       background: var(--success-bg);
       border-left: 5px solid var(--success);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 12px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
-    /* Unified Parchment Quran Block */
     .quran-block {
       background: var(--parchment-bg);
       color: var(--parchment-text);
       border: 2px solid var(--parchment-border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin: 16px 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin: 14px 0;
     }
 
     .hadith-block {
       background: var(--hadith-bg);
       color: var(--hadith-text);
       border: 2px solid var(--hadith-border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin: 16px 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin: 14px 0;
     }
 
     .scripture-label {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .quran-block .scripture-label {
-      background: #92400e;
-      color: #fffbeb;
-    }
-
-    .hadith-block .scripture-label {
-      background: #065f46;
-      color: #ecfdf5;
-    }
+    .quran-block .scripture-label { background: #92400e; color: #fffbeb; }
+    .hadith-block .scripture-label { background: #065f46; color: #ecfdf5; }
 
     .arabic {
       font-family: 'Scheherazade New', serif;
-      font-size: calc(1.85rem * var(--font-scale));
+      font-size: calc(1.8rem * var(--font-scale));
       line-height: 2.1;
       direction: rtl;
       text-align: right;
       font-weight: 700;
       color: #111827;
-      margin: 6px 0 12px 0;
-      padding: 10px 12px;
-      background: rgba(255, 255, 255, 0.65);
+      margin: 6px 0 10px 0;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.7);
       border-radius: 10px;
     }
 
     .translation {
-      font-size: calc(1.02rem * var(--font-scale));
+      font-size: calc(1rem * var(--font-scale));
       line-height: 1.65;
       color: #1f2937;
       font-weight: 500;
       margin: 0;
     }
 
-    /* Story Box */
     .story-box {
       background: var(--surface-elevated);
       border: 1px dashed var(--gold);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
     }
 
-    /* Closing Stage Punchline */
     .punchline {
-      margin-top: 16px;
-      padding: 15px 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(56, 189, 248, 0.18));
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(16, 185, 129, 0.18));
       border: 1.5px solid var(--gold);
       font-family: 'Arima', 'Anek Tamil', sans-serif;
-      font-size: calc(1.1rem * var(--font-scale));
+      font-size: calc(1.06rem * var(--font-scale));
       font-weight: 700;
       text-align: center;
     }
 
-    /* Compare Grid */
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin: 14px 0;
+      gap: 10px;
+      margin: 12px 0;
     }
 
     @media (min-width: 600px) {
-      .compare-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .compare-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .mini-card {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .mini-card h4 {
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       font-family: 'Arima', 'Anek Tamil', sans-serif;
       color: var(--accent);
-      font-size: calc(1.05rem * var(--font-scale));
+      font-size: calc(1.02rem * var(--font-scale));
     }
 
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .stat-tile {
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       text-align: center;
     }
 
     .stat-num {
-      font-size: calc(1.5rem * var(--font-scale));
+      font-size: calc(1.42rem * var(--font-scale));
       font-weight: 700;
       color: var(--gold);
       display: block;
@@ -490,20 +478,27 @@
     }
 
     .stat-desc {
-      font-size: calc(0.85rem * var(--font-scale));
+      font-size: calc(0.84rem * var(--font-scale));
       color: var(--text-muted);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 30px 10px;
     }
 
     .back-top {
       position: fixed;
       bottom: 18px;
       right: 16px;
-      background: var(--accent);
-      color: #0b1117;
+      background: var(--emerald);
+      color: #06281e;
       border: none;
       border-radius: 999px;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       font-size: 1.2rem;
       font-weight: 700;
       box-shadow: 0 6px 16px rgba(0,0,0,0.4);
@@ -511,696 +506,490 @@
       z-index: 90;
     }
 
-    body.light-mode .back-top {
-      color: #ffffff;
-    }
+    body.light-mode .back-top { color: #ffffff; }
   </style>
 </head>
 <body>
 
-  <!-- STICKY STAGE HEADER -->
   <header class="stage-header">
-    <div class="header-top">
-      <div class="brand-title">Camp Hudha 2026 • Stage Notes</div>
-      <div class="controls">
-        <button class="ctrl-btn" onclick="changeFont(-0.1)" aria-label="Decrease font size">A-</button>
-        <button class="ctrl-btn" onclick="changeFont(0.1)" aria-label="Increase font size">A+</button>
-        <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">டிஜிட்டல் மீடியா &amp; AI தொழில்நுட்பம்</div>
+          <div class="brand-sub">Camp Hudha 2026 • Live Q&amp;A Stage Notes</div>
+        </div>
+        <div class="controls">
+          <button class="ctrl-btn" onclick="changeFont(-0.1)" aria-label="Decrease font">A-</button>
+          <button class="ctrl-btn" onclick="changeFont(0.1)" aria-label="Increase font">A+</button>
+          <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+        </div>
+      </div>
+
+      <input type="search" id="searchInput" class="search-box" placeholder="கேள்வி தேடவும்... (எ.கா: Reels, தூக்கம், MIT, Girlfriend, Slot, Fatwa, Deepfake)" oninput="filterQuestions()" />
+
+      <div class="filter-row">
+        <button class="filter-pill active" data-cat="all" onclick="setCategory('all', this)">அனைத்தும் (13)</button>
+        <button class="filter-pill" data-cat="dm" onclick="setCategory('dm', this)">டிஜிட்டல் மீடியா (6)</button>
+        <button class="filter-pill" data-cat="ai" onclick="setCategory('ai', this)">AI &amp; மூளை (4)</button>
+        <button class="filter-pill" data-cat="warn" onclick="setCategory('warn', this)">AI எச்சரிக்கைகள் (3)</button>
       </div>
     </div>
-    <nav class="tab-bar">
-      <button class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">📱 Tab 1: Digital Media</button>
-      <button class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">🤖 Tab 2: AI &amp; Traps</button>
-    </nav>
   </header>
 
   <main class="container">
+    <div class="meta-row">
+      <span id="qCount">13 கேள்விகள்</span>
+      <button class="collapse-btn" onclick="collapseAll()">அனைத்தையும் மூடு</button>
+    </div>
 
-    <!-- ==================== TAB 1: DIGITAL MEDIA ==================== -->
-    <section id="tab1" class="tab-panel active">
+    <div id="qaList">
 
-      <div class="jump-strip">
-        <a class="jump-chip" href="#dm-1">1. Reels vs Salah</a>
-        <a class="jump-chip" href="#dm-2">2. Sleep &amp; Fajr</a>
-        <a class="jump-chip" href="#dm-3">3. Study &amp; Stats</a>
-        <a class="jump-chip" href="#dm-4">4. Highlight Reel</a>
-        <a class="jump-chip" href="#dm-5">5. Fake Forward</a>
-        <a class="jump-chip" href="#dm-6">6. Status &amp; Riya</a>
-      </div>
-
-      <!-- DM 1 -->
-      <article class="card" id="dm-1">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2" width="12" height="20" rx="3"/>
-              <path d="M10 9l5 3-5 3V9z" fill="#fbbf24" stroke="#fbbf24"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag">Digital Media • Q1</span>
-            <h2 class="card-title">1. இரண்டு மணி நேரம் தொடர்ந்து ரீல்ஸ் பார்க்க முடிகிறது; ஆனால் தொழுகையில் 5 நிமிடம் முழு கவனத்துடன் நிற்க முடிவதில்லை. ஏன்?</h2>
-          </div>
-        </div>
-
-        <h3 class="subhead">⚡ Algorithm &amp; டோபமைன் (Dopamine) பொறி</h3>
-        <p>சமூக ஊடகச் செயலிகள் நமக்குச் சேவை செய்ய உருவாக்கப்படவில்லை; <mark>சூதாட்ட இயந்திரங்களைப் (Slot Machines)</mark> போல நம் கவனத்தை அடிமைப்படுத்த வடிவமைக்கப்பட்டுள்ளன.</p>
-        <ul>
-          <li>ஒவ்வொரு முறை திரையை மேலே தள்ளும்போதும், மூளையில் <mark>டோபமைன் (Dopamine)</mark> என்ற இன்ப ஹார்மோன் சுரக்கிறது.</li>
-          <li><strong>விளைவு:</strong> நம் கவனம் (Concentration) சிதைந்துவிட்டது.</li>
-          <li>இரண்டு மணி நேரம் தொடர்ந்து ரீல்ஸ் பார்க்க முடிகிறது; ஆனால், தொழுகையில் நின்று ஐந்து நிமிடம் முழு கவனத்துடன் அல்லாஹ்வை நினைக்க முடியவில்லை.</li>
-        </ul>
-
-        <div class="key-box">
-          <strong>💬 Ask the Audience:</strong> What are Neuro Scientists doing inside the labs of Social Media companies?
-        </div>
-
-        <h3 class="subhead">🖤 இதயத்தின் கவனக்குறைவு (Ghaflah) &amp; இதயத்தில் படியும் துரு</h3>
-        <p>இதயம் ஒரே நாளில் கடினமாவதில்லை; தொடர் கவனக்குறைவால் மெதுமெதுவாகத் துருப்பிடிக்கிறது. இதையே அல்குர்ஆன் எச்சரிக்கிறது:</p>
-
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 83:14</span>
-          <div class="arabic">كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا يَكْسِبُونَ</div>
-          <p class="translation">“அவ்வாறில்லை! மாறாக, அவர்கள் சம்பாதித்துக் கொண்டிருந்தவை (தீமைகள்) அவர்களுடைய உள்ளங்களின் மீது துருவாகப் படிந்துவிட்டன.”</p>
-        </div>
-
-        <h3 class="subhead">🧠 Limbic System vs Prefrontal Cortex</h3>
-        <p>நமது மூளையில் முக்கியமாக இரு பகுதிகள் இருக்கின்றன. இந்த இரண்டிற்கும் இடையில் தான் தினமும் ஒரு பெரிய போராட்டம் நடந்து கொண்டிருக்கிறது:</p>
-
-        <div class="compare-grid">
-          <div class="mini-card">
-            <h4>1. லிம்பிக் சிஸ்டம் (Limbic System)</h4>
-            <ul>
-              <li>உணர்ச்சிகளையும், உடனடி இன்பத்தையும் (Instant Reward) விரும்பும் பகுதி.</li>
-              <li><em>“எனக்கு இது இப்போதே வேண்டும்”</em> என்று துடிக்கும் பகுதி.</li>
-              <li><mark>12 வயதிலேயே முழுமையாக வளர்ந்து</mark> தயாராகிவிடுகிறது. ஆசைகளும் உணர்ச்சிகளும் 100% வேகத்தில் செயல்படும்.</li>
-            </ul>
-          </div>
-          <div class="mini-card">
-            <h4>2. பிரீ-ஃப்ரண்டல் கார்டெக்ஸ் (Prefrontal Cortex)</h4>
-            <ul>
-              <li>அறிவு, திட்டமிடல், எதிர்காலச் சிந்தனை மற்றும் <em>“இது தவறு, போதும் நிறுத்து”</em> என்று கட்டுப்படுத்தும் பகுதி.</li>
-              <li><mark>25 வயதில்தான் முழுமையாக வளர்ச்சியடையும்.</mark></li>
-              <li>உங்கள் வயதில் இது இன்னும் <strong>Under Construction</strong> நிலையில்தான் உள்ளது.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="warn-box">
-          <strong>இப்போது என்ன நடக்கிறது?</strong> மொபைலை எடுக்கும்போது, <strong>Limbic System</strong> சொல்லும்: <em>“இன்னும் ஒரே ஒரு ரீல்ஸ்!”</em> <strong>Prefrontal Cortex</strong> சொல்லும்: <em>“வேண்டாம், எக்ஸாம் இருக்கு; படிக்கணும்.”</em> ஆனால் வலிமையாக இருக்கும் <strong>Limbic System</strong> தான் பெரும்பாலும் ஜெயிக்கிறது. இந்த இயற்கையான பலவீனத்தைத் (<mark>Biological Vulnerability</mark>) தொழில்நுட்ப நிறுவனங்கள் பயன்படுத்தி, அறிவுப் பகுதியைத் தூங்க வைத்து உணர்ச்சிப் பகுதியைத் தூண்டுகின்றன.
-        </div>
-      </article>
-
-      <!-- DM 2 -->
-      <article class="card" id="dm-2">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="rgba(251,191,36,0.2)"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag">Digital Media • Q2</span>
-            <h2 class="card-title">2. இரவு நேர மொபைல் பயன்பாடு நமது தூக்கம், ஃபஜ்ர் தொழுகை மற்றும் படிப்பை எவ்வாறு பாதிக்கிறது?</h2>
-          </div>
-        </div>
-
-        <h3 class="subhead">🌙 தூக்கமும் ஃபஜ்ர் தொழுகையும்</h3>
-        <ul>
-          <li>இரவு நேரத்தில் போன் பார்ப்பதால் மூளையில் தூக்கத்தைத் தரும் <mark>மெலடோனின் (Melatonin)</mark> ஹார்மோன் சுரப்பு பாதிக்கப்படுகிறது <em>(Levenson et al., 2017; Woods &amp; Scott, 2016)</em>.</li>
-          <li>இதனால் தூக்கத்தின் தரமும், பகல் நேர உழைப்பும், <mark>ஃபஜ்ர் தொழுகையும்</mark> தவறிப்போகின்றன.</li>
-        </ul>
-
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 25:47 (மேலும்: 30:23, 78:9)</span>
-          <div class="arabic">وَهُوَ الَّذِي جَعَلَ لَكُمُ اللَّيْلَ لِبَاسًا وَالنَّوْمَ سُبَاتًا وَجَعَلَ النَّهَارَ نُشُورًا</div>
-          <p class="translation">“அவன்தான் உங்களுக்கு இரவை ஆடையாகவும், நித்திரையை இளைப்பாறுதலாகவும், பகலை உழைப்பிற்காக எழுந்து நடமாடும் நேரமாகவும் ஆக்கியிருக்கின்றான்.”</p>
-        </div>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹுல் புகாரி: 568</span>
-          <p class="translation">அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் இஷா தொழுகைக்கு முன் உறங்குவதையும், <strong>இஷா தொழுகைக்குப் பின் (உறங்காமல்) பேசிக்கொண்டிருப்பதையும்</strong> வெறுப்பவர்களாக இருந்தார்கள்.</p>
-        </div>
-      </article>
-
-      <!-- DM 3 -->
-      <article class="card" id="dm-3">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6" y1="20" x2="6" y2="14"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag gold">Digital Media • Q3</span>
-            <h2 class="card-title">3. படிப்பும் இந்தியப் புள்ளிவிவரமும் — நேரத்தின் மதிப்பு</h2>
-          </div>
-        </div>
-
-        <div class="stat-grid">
-          <div class="stat-tile">
-            <span class="stat-num">-20%</span>
-            <span class="stat-desc">படிப்பதற்கு முன் 10 நிமிடம் ஸ்க்ரோல் செய்தால் மதிப்பெண் குறைவு</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-num">49%</span>
-            <span class="stat-desc">நகர்ப்புற இந்தியச் சிறுவர்கள் (9–17) டிஜிட்டல் அடிமைகள் (Eco Survey 25-26)</span>
-          </div>
-          <div class="stat-tile">
-            <span class="stat-num">76% vs 57%</span>
-            <span class="stat-desc">சமூக ஊடகம் vs கல்விக்கு போன் பயன்பாடு (ASER 2024)</span>
-          </div>
-        </div>
-
-        <ul>
-          <li>சிக்கலான பாடங்களில் கவனம் செலுத்தும் திறன் <mark>பாதியாகக் குறைகிறது</mark>.</li>
-          <li><strong>Economic Survey 2025–26:</strong> 70% வீடியோ/OTT, 64% சமூக ஊடகம், 64% ஆன்லைன் கேமிங்.</li>
-        </ul>
-
-        <h3 class="subhead">⏳ நேரத்தின் மதிப்பு — நபிமொழியும் ஸலஃப்களும்</h3>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹுல் புகாரி: 6412</span>
-          <div class="arabic">نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ</div>
-          <p class="translation">“இரண்டு அருட்கொடைகளில் மக்கள் அதிகமானோர் நஷ்டமடைந்து விடுகிறார்கள்: ஒன்று <strong>ஆரோக்கியம்</strong>; மற்றொன்று <strong>ஓய்வு நேரம்</strong>.”</p>
-        </div>
-
-        <div class="gold-box">
-          <strong>ஹஸன் அல்-பஸரி (ரஹ்):</strong> “ஆதமின் மகனே! நீ என்பது சில நாட்களின் தொகுப்பு மட்டுமே. ஒரு நாள் கடந்து செல்லும்போதெல்லாம் உன்னுடைய ஒரு பகுதியும் கடந்து செல்கிறது.”
-        </div>
-
-        <p>🧊 நேரம் என்பது <mark>வெயிலில் உருகும் ஐஸ் கட்டியைப்</mark> போன்றது; அதைப் பாதுகாக்கும் குளிர்பதனப் பெட்டியே (Fridge) <strong>நேர மேலாண்மை</strong>.</p>
-      </article>
-
-      <!-- DM 4 -->
-      <article class="card" id="dm-4">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M16 16s-1.5-2-4-2-4 2-4 2"/>
-              <line x1="9" y1="9" x2="9.01" y2="9"/>
-              <line x1="15" y1="9" x2="15.01" y2="9"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag danger">Digital Media • Q4</span>
-            <h2 class="card-title">4. எல்லாம் இருந்தும் இன்றைய இளைஞர்கள் மன அழுத்தம், தன்னம்பிக்கை இழப்பு மற்றும் குடும்பப் பிரிவில் சிக்கியிருப்பது ஏன்?</h2>
-          </div>
-        </div>
-
-        <h3 class="subhead">🎭 “ஹைலைட் ரீல்” (Highlight Reel) மாயை &amp; ஒப்பீட்டு நோய்</h3>
-        <ul>
-          <li>சமூக ஊடகங்களில் யாரும் தங்கள் வீட்டுச் சண்டைகளையோ, கட்ட முடியாத கடனையோ, தனிமையில் அழுத கண்ணீரையோ பதிவிடுவதில்லை.</li>
-          <li>அனைவரும் தங்கள் வாழ்க்கையின் <mark>ஃபில்டர் செய்யப்பட்ட சிறந்த 30 வினாடிகளை</mark> மட்டுமே பதிவிடுகிறார்கள்.</li>
-          <li>இதைத் தினமும் பார்த்து <strong>ஒப்பீடு &amp; நன்றி மறத்தல் (Compare &amp; Despair)</strong> பரவுகிறது → விளைவு: மன அழுத்தம் (Depression), பொறாமை, குடும்பத்தில் நிம்மதியின்மை.</li>
-        </ul>
-
-        <h3 class="subhead">💊 நபி (ஸல்) அவர்களின் உளவியல் மருந்து</h3>
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹ் முஸ்லிம்: 2963 / 5671</span>
-          <div class="arabic">انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ، وَلَا تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ، فَهُوَ أَجْدَرُ أَنْ لَا تَزْدَرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ</div>
-          <p class="translation">“உங்களுக்குக் கீழிருப்பவர்களைப் பாருங்கள்; உங்களை விட மேலிருப்பவர்களைப் பார்க்காதீர்கள். அதுவே அல்லாஹ் புரிந்திருக்கும் அருட்கொடைகளை நீங்கள் குறைத்து மதிப்பிடாமலிருக்க மிகவும் ஏற்றதாகும்.”</p>
-        </div>
-
-        <h3 class="subhead">🍽️ அமைதியாகிப் போன உணவு மேஜைகள் &amp; குடும்பப் பொறுப்பு</h3>
-        <p>இன்று தந்தை, தாய், மகன், மகள் நால்வரும் ஒரே உணவு மேஜையில் அமர்ந்து பேசாமல், சிரிக்காமல் தலையைக் குனிந்து போனைப் பார்த்துக்கொண்டே சாப்பிடுகிறார்கள். <mark>உடலளவில் ஒரு அடி தூரம்; மனதளவில் ஆயிரம் மைல் தூரம்!</mark></p>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹுல் புகாரி: 2554</span>
-          <div class="arabic">كُلُّكُمْ رَاعٍ فَمَسْئُولٌ عَنْ رَعِيَّتِهِ</div>
-          <p class="translation">“நீங்கள் ஒவ்வொருவரும் பொறுப்பாளிகளே. உங்கள் பொறுப்புக்குட்பட்டவை குறித்து நீங்கள் விசாரிக்கப்படுவீர்கள்.”</p>
-        </div>
-
-        <div class="success-box">
-          <strong>🏠 வீட்டில் இரண்டு சட்டங்கள்:</strong><br>
-          (1) உணவு மேஜையில் போன் கிடையாது.<br>
-          (2) தூங்குவதற்கு 30 நிமிடங்களுக்கு முன் போன் கிடையாது.
-        </div>
-      </article>
-
-      <!-- DM 5 -->
-      <article class="card" id="dm-5">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 14 20 9 15 4"/>
-              <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag gold">Digital Media • Q5</span>
-            <h2 class="card-title">5. செய்திகளின் உண்மைத்தன்மை அறியாமல் ஃபார்வர்ட் மற்றும் கமெண்ட் செய்வதன் விபரீதம் என்ன?</h2>
-          </div>
-        </div>
-
-        <h3 class="subhead">👍 டிஜிட்டல் நாவு (கட்டைவிரல்கள்)</h3>
-        <p>முன்பு நாவால் மட்டுமே பாவம் செய்தோம்; இன்று <mark>நம் இரண்டு கட்டைவிரல்களும் (Thumbs) நம் நாவாக</mark> மாறிவிட்டன. நாம் போடும் ஒவ்வொரு கமெண்ட்டும், கேலி எமோஜியும், ஃபார்வர்டும் வானவர்களின் பதிவேட்டில் ஏறிக்கொண்டிருக்கிறது.</p>
-
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 50:18</span>
-          <div class="arabic">مَا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</div>
-          <p class="translation">“கண்காணித்து எழுதக்கூடியவர் அவனிடம் (மனிதனிடம்) இல்லாமல் எந்தச் சொல்லையும் அவன் மொழிவதில்லை.”</p>
-        </div>
-
-        <h3 class="subhead">🔍 ஆராயாமல் “ஃபார்வர்ட்” செய்வது</h3>
-        <p>வாட்ஸ்அப்பில் <em>‘Forwarded many times’</em> என வரும் செய்திகளை 5 வினாடி கூட யோசிக்காமல் அனுப்புவதால், பொய்யான தகவல்களின் பிரச்சாரகர்களாக நாமே மாறிவிடுகிறோம்.</p>
-
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 49:6</span>
-          <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ</div>
-          <p class="translation">“முஃமின்களே! தீயவன் (ஃபாஸிக்) எவனும் உங்களிடம் ஒரு செய்தியைக் கொண்டு வந்தால், அதைத் தீர்க்கமாக விசாரித்துக் கொள்ளுங்கள்; (இல்லையேல்) அறியாமையினால் (குற்றமற்ற) ஒரு சமூகத்தாருக்கு நீங்கள் தீங்கு செய்துவிடலாம்; பின்னர் நீங்கள் செய்தவை பற்றி நீங்களே கைசேதப்படுபவர்களாக ஆவீர்கள்.”</p>
-        </div>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹ் முஸ்லிம் — முன்னுரை, ஹதீஸ் 5</span>
-          <p class="translation">அபூஹுரைரா (ரலி) அறிவிக்கிறார்கள்: “ஒரு மனிதன் <strong>பொய்யன்</strong> என்பதற்கு, தான் கேட்டதை எல்லாம் (ஆராயாமல்) பிறருக்கு அறிவிப்பதே போதுமானதாகும்.”</p>
-        </div>
-      </article>
-
-      <!-- DM 6 -->
-      <article class="card" id="dm-6">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag danger">Digital Media • Q6</span>
-            <h2 class="card-title">6. WhatsApp / Instagram Status — ஹயா (வெட்கம்) இழப்பும், வணக்கங்களில் நுழைந்த முகஸ்துதியும் (ரியா)</h2>
-          </div>
-        </div>
-
-        <ul>
-          <li><strong>ஹயா (Haya)</strong> என்பது ஆடை மட்டும் அல்ல; <em>“என் அந்தரங்க விஷயங்களும், குடும்ப நிகழ்வுகளும், வணக்கங்களும் ஊருக்குக் காட்டப்பட வேண்டியவை அல்ல”</em> என்ற உயர்ந்த சுயகட்டுப்பாடு.</li>
-          <li><strong>ஆனால் இன்று?</strong> ஏழைக்கு உணவுப் பொட்டலம் கொடுத்தாலும் வீடியோ எடுத்து ஸ்டேட்டஸ்; கஅபா முன் துஆ செய்வதிலும் செல்ஃபி; லைக்குகளும் கமெண்டுகளும் <mark>இக்லாஸை (மனத்தூய்மையை)</mark> மெதுவாகக் கொல்கின்றன.</li>
-          <li>இஸ்லாமியப் பெண்கள் ரீல்ஸ்களில் ஆட்டம் போடுகின்றனர்; அதே ரீல்ஸ்களைப் பகிர்ந்து இஸ்லாமிய ஆண்கள் கண்டிக்கின்றனர்.</li>
-        </ul>
-
-        <h3 class="subhead">⚠️ உள்ளத்தை நடுங்க வைக்கும் குர்ஆன் &amp; ஹதீஸ் எச்சரிக்கை</h3>
-
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 107:4–6</span>
-          <div class="arabic">فَوَيْلٌ لِّلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ۝ الَّذِينَ هُمْ يُرَاءُونَ</div>
-          <p class="translation">“தொழுகையாளிகளுக்குக் கேடுதான்! (நரக அழிவுதான்!) அவர்கள் எத்தகையோர் என்றால், தங்கள் தொழுகையில் அலட்சியமாக இருப்பவர்கள்; மேலும் அவர்கள் (பிறருக்குக்) காட்டுவதற்காகவே (ரியா) செய்பவர்கள்!”</p>
-        </div>
-
-        <div class="hadith-block">
-          <span class="scripture-label">முஸ்னத் அஹ்மத்: 23630 (தஜ்ஜாலை விட அதிகம் அஞ்சியது)</span>
-          <div class="arabic">عَنْ مَحْمُودِ بْنِ لَبِيدٍ أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «إِنَّ أَخْوَفَ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الأَصْغَرُ» قَالُوا: وَمَا الشِّرْكُ الأَصْغَرُ يَا رَسُولَ اللَّهِ؟ قَالَ: «الرِّيَاءُ»</div>
-          <p class="translation">“உங்கள் மீது நான் மிகவும் அஞ்சுவது <strong>சிறிய இணைவைப்பை (ஷிர்க் அஸ்ஃகர்)</strong> ஆகும்.” “அல்லாஹ்வின் தூதரே! சிறிய இணைவைப்பு என்றால் என்ன?” என ஸஹாபாக்கள் கேட்டார்கள். அதற்கு நபி (ஸல்) அவர்கள், <strong>“முகஸ்துதி (ரியா — பிறருக்குக் காட்டுவதற்காகச் செய்தல்)”</strong> என்றார்கள்.</p>
-        </div>
-
-        <h3 class="subhead">💧 வரலாற்று நிகழ்வு: அபூபக்கர் ஸித்தீக் (ரலி)</h3>
-        <div class="story-box">
+      <!-- 01 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">01</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="#fbbf24" stroke="#fbbf24"/></svg></span>
+          <span class="q-title">இரண்டு மணி நேரம் தொடர்ந்து ரீல்ஸ் பார்க்க முடிகிறது; ஆனால் தொழுகையில் 5 நிமிடம் முழு கவனத்துடன் நிற்க முடிவதில்லை. ஏன்?</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <h3 class="subhead">⚡ Algorithm &amp; டோபமைன் (Dopamine) பொறி</h3>
+          <p>சமூக ஊடகச் செயலிகள் நமக்குச் சேவை செய்ய உருவாக்கப்படவில்லை; <mark>சூதாட்ட இயந்திரங்களைப் (Slot Machines)</mark> போல நம் கவனத்தை அடிமைப்படுத்த வடிவமைக்கப்பட்டுள்ளன.</p>
           <ul>
-            <li>கலீபா அபூபக்கர் (ரலி) தினமும் ஃபஜ்ருக்குப் பின் யாருக்கும் தெரியாமல் மதீனா எல்லைக்கு வெளியே செல்வதை <strong>உமர் (ரலி)</strong> கவனித்துப் பின்தொடர்ந்தார்கள்.</li>
-            <li>ஒதுக்குப்புற மண் குடிசைக்குள் சென்று நீண்ட நேரம் கழித்துத் திரும்பினார்கள். உமர் (ரலி) உள்ளே சென்று பார்த்தபோது அங்கே <strong>கண் பார்வையற்ற, வயதான, ஆதரவற்ற மூதாட்டி</strong> இருந்தார்.</li>
-            <li>மூதாட்டி சொன்னார்: <em>“அல்லாஹ்வின் மீது ஆணையாக! அவர் பெயர் தெரியாது. தினமும் அதிகாலை வருவார்; குடிசையைப் பெருக்குவார்; ஆடுகளுக்குப் பால் கறப்பார்; சமைத்து வைத்துவிட்டு தன் பெயரைக் கூடச் சொல்லாமல் அமைதியாகச் சென்றுவிடுவார்!”</em></li>
-            <li><strong>உமர் (ரலி) கதறி அழுதார்கள்:</strong> <mark>“அபூபக்கரே! உங்களுக்குப் பின்னால் வரும் கலீபாக்களை எல்லாம் சிரமத்தில் ஆழ்த்திவிட்டீர்களே!”</mark></li>
+            <li>ஒவ்வொரு முறை திரையை மேலே தள்ளும்போதும், மூளையில் <mark>டோபமைன் (Dopamine)</mark> என்ற இன்ப ஹார்மோன் சுரக்கிறது.</li>
+            <li><strong>விளைவு:</strong> நம் கவனம் (Concentration) சிதைந்துவிட்டது. 2 மணி நேரம் ரீல்ஸ் பார்க்க முடிகிறது; தொழுகையில் 5 நிமிடம் முழு கவனத்துடன் நிற்க முடிவதில்லை.</li>
           </ul>
-          <p style="margin-bottom:0;"><strong>யஃகூப் அல்-மக்ஃபூஃப் (ரஹ்):</strong> <em>“உண்மையான இக்லாஸ் உடையவர் யார் என்றால், தன் பாவங்களை எவ்வளவு ரகசியமாக மறைப்பாரோ, அதேபோல் தன் நன்மைகளையும் மறைப்பவர்தான்!”</em></p>
+          <div class="key-box"><strong>💬 Ask the Audience:</strong> What are Neuro Scientists doing inside the labs of Social Media companies?</div>
+
+          <h3 class="subhead">🖤 இதயத்தின் கவனக்குறைவு (Ghaflah) &amp; இதயத்தில் படியும் துரு</h3>
+          <p>இதயம் ஒரே நாளில் கடினமாவதில்லை; தொடர் கவனக்குறைவால் மெதுமெதுவாகத் துருப்பிடிக்கிறது:</p>
+          <div class="quran-block">
+            <span class="scripture-label">அல்குர்ஆன் 83:14</span>
+            <div class="arabic">كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِم مَّا كَانُوا يَكْسِبُونَ</div>
+            <p class="translation">“அவ்வாறில்லை! மாறாக, அவர்கள் சம்பாதித்துக் கொண்டிருந்தவை (தீமைகள்) அவர்களுடைய உள்ளங்களின் மீது துருவாகப் படிந்துவிட்டன.”</p>
+          </div>
+
+          <h3 class="subhead">🧠 Limbic System vs Prefrontal Cortex</h3>
+          <div class="compare-grid">
+            <div class="mini-card">
+              <h4>1. லிம்பிக் சிஸ்டம் (Limbic System)</h4>
+              <ul>
+                <li>உணர்ச்சிகளையும் உடனடி இன்பத்தையும் விரும்பும் பகுதி (“எனக்கு இது இப்போதே வேண்டும்”).</li>
+                <li><mark>12 வயதிலேயே முழுமையாக வளர்ந்து</mark> 100% வேகத்தில் செயல்படும்.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>2. பிரீ-ஃப்ரண்டல் கார்டெக்ஸ் (Prefrontal Cortex)</h4>
+              <ul>
+                <li>அறிவு, திட்டமிடல், “இது தவறு, போதும் நிறுத்து” என்று கட்டுப்படுத்தும் பகுதி.</li>
+                <li><mark>25 வயதில்தான் முழுமையடையும்.</mark> இப்போது <strong>Under Construction</strong> நிலையில் உள்ளது.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="warn-box">மொபைலை எடுக்கும்போது <strong>Limbic System</strong> (“இன்னும் ஒரு ரீல்ஸ்!”) பெரும்பாலும் ஜெயிக்கிறது. இந்த <mark>Biological Vulnerability</mark>-ஐத் தொழில்நுட்ப நிறுவனங்கள் பயன்படுத்தி அறிவுப் பகுதியைத் தூங்க வைத்து உணர்ச்சிப் பகுதியைத் தூண்டுகின்றன.</div>
         </div>
-
-        <h3 class="subhead">👍 மக்களின் லைக்குகளா? அல்லாஹ்வின் திருப்தியா?</h3>
-        <div class="hadith-block">
-          <span class="scripture-label">ஜாமிஉத் திர்மிதி: 2414 (முஆவியா ரலிக்கு அன்னை ஆயிஷா ரலி எழுதிய அறிவுரை)</span>
-          <p class="translation">“யார் மக்களின் கோபத்தைப் பொருட்படுத்தாமல் அல்லாஹ்வின் திருப்தியைத் தேடுகிறாரோ, மக்களின் தொல்லைகளிலிருந்து அல்லாஹ் அவருக்குப் போதுமானவனாக இருப்பான். யார் அல்லாஹ்வின் கோபத்தைப் பொருட்படுத்தாமல் மக்களின் திருப்தியைத் தேடுகிறாரோ, அவரை அல்லாஹ் அந்த மக்களிடமே ஒப்படைத்துவிடுவான்!”</p>
-        </div>
-
-        <div class="success-box">
-          <strong>✅ ஸ்டேட்டஸில் எதைப் பதிவிடலாம்?</strong><br>
-          • சரிபார்க்கப்பட்ட குர்ஆன் வசனங்கள், ஸஹீஹான ஹதீஸ்கள், பயனுள்ள அறிஞர் நினைவூட்டல்கள்.<br>
-          • கல்வி, வேலைவாய்ப்பு, மருத்துவ உதவி, இரத்த தானம் போன்ற சமுதாய நலச் செய்திகள்.<br>
-          • ஹலாலான வியாபார விளம்பரங்கள், இயற்கையைப் பார்த்து அல்லாஹ்வைப் போற்றும் பதிவுகள்.<br>
-          <strong>நிபந்தனை:</strong> இசை (Music), பெண்களின் புகைப்படம்/அவ்ரத், பொய், முகஸ்துதி (ரியா) கலந்திருக்கக் கூடாது.
-        </div>
-
-        <h3 class="subhead">👁️ பொறாமை &amp; கண் திருஷ்டி (யூஸுஃப் அலை)</h3>
-        <p>யூஸுஃப் (அலை) தம் தந்தையாரிடம் 11 நட்சத்திரங்கள், சூரியன், சந்திரன் சிரம் பணிந்த கனவைச் சொன்னபோது தந்தை கூறியது:</p>
-        <div class="quran-block">
-          <span class="scripture-label">அல்குர்ஆன் 12:5</span>
-          <div class="arabic">قَالَ يَا بُنَيَّ لَا تَقْصُصْ رُؤْيَاكَ عَلَىٰ إِخْوَتِكَ فَيَكِيدُوا لَكَ كَيْدًا ۖ إِنَّ الشَّيْطَانَ لِلْإِنسَانِ عَدُوٌّ مُّبِينٌ</div>
-          <p class="translation">“என் அருமை மகனே! உமது கனவை உன் சகோதரர்களிடம் சொல்லிக் காட்ட வேண்டாம்; (அவ்வாறு செய்தால்) அவர்கள் உனக்கு(த் தீங்கிழைக்க) சதி செய்வார்கள்; ஏனெனில் ஷைத்தான் நிச்சயமாக மனிதனுக்குப் பகிரங்க விரோதியாக இருக்கின்றான்.”</p>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- ==================== TAB 2: AI & TRAPS ==================== -->
-    <section id="tab2" class="tab-panel">
-
-      <div class="jump-strip">
-        <a class="jump-chip" href="#ai-1">🧠 AI &amp; Brain</a>
-        <a class="jump-chip" href="#ai-2">💔 AI Partner</a>
-        <a class="jump-chip" href="#ai-3">🎰 Slot Machine</a>
-        <a class="jump-chip" href="#ai-4">🚀 Positive Use</a>
-        <a class="jump-chip" href="#ai-5">⚠️ AI Fatwa</a>
-        <a class="jump-chip" href="#ai-6">🛡️ Deepfake</a>
-        <a class="jump-chip" href="#ai-7">📝 Cheating</a>
       </div>
 
-      <!-- AI 1: Brain -->
-      <article class="card" id="ai-1">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
-              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
-            </svg>
+      <!-- 02 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">02</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="rgba(251,191,36,0.2)"/></svg></span>
+          <span class="q-title">இரவு நேர மொபைல் பயன்பாடு நமது தூக்கம், ஃபஜ்ர் தொழுகை மற்றும் படிப்பை எவ்வாறு பாதிக்கிறது?</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <h3 class="subhead">🌙 தூக்கமும் ஃபஜ்ர் தொழுகையும்</h3>
+          <ul>
+            <li>இரவு நேரத்தில் போன் பார்ப்பதால் மூளையில் தூக்கத்தைத் தரும் <mark>மெலடோனின் (Melatonin)</mark> ஹார்மோன் சுரப்பு பாதிக்கப்படுகிறது <em>(Levenson et al., 2017; Woods &amp; Scott, 2016)</em>.</li>
+            <li>இதனால் தூக்கத்தின் தரமும், பகல் நேர உழைப்பும், <mark>ஃபஜ்ர் தொழுகையும்</mark> தவறிப்போகின்றன.</li>
+          </ul>
+          <div class="quran-block">
+            <span class="scripture-label">அல்குர்ஆன் 25:47 (மேலும்: 30:23, 78:9)</span>
+            <div class="arabic">وَهُوَ الَّذِي جَعَلَ لَكُمُ اللَّيْلَ لِبَاسًا وَالنَّوْمَ سُبَاتًا وَجَعَلَ النَّهَارَ نُشُورًا</div>
+            <p class="translation">“அவன்தான் உங்களுக்கு இரவை ஆடையாகவும், நித்திரையை இளைப்பாறுதலாகவும், பகலை உழைப்பிற்காக எழுந்து நடமாடும் நேரமாகவும் ஆக்கியிருக்கின்றான்.”</p>
           </div>
-          <div>
-            <span class="q-tag">AI • Q1 (Ages 14–17)</span>
-            <h2 class="card-title">நமது மூளையில் செயற்கை நுண்ணறிவு (AI) ஏற்படுத்தும் தாக்கம்</h2>
-          </div>
-        </div>
-
-        <h3 class="subhead">1. MIT ஆய்வு (ஜூன் 2025) — “அறிவாற்றல் கடன்” (Cognitive Debt)</h3>
-        <ul>
-          <li>அமெரிக்காவின் உலகப் புகழ்பெற்ற <strong>MIT பல்கலைக்கழகம்</strong> (Massachusetts Institute of Technology) 4 மாதங்களாக 54 பேரிடம் கட்டுரை எழுதச் சொல்லி, மூளை செயல்பாட்டைப் பரிசோதித்தது (EEG).</li>
-          <li><strong>3 குழுக்கள்:</strong> ChatGPT, Google Search, சுயமாக மூளையைப் பயன்படுத்துவோர்.</li>
-          <li><strong>முடிவு:</strong> ChatGPT பயன்படுத்தியவர்களின் <mark>மூளை செயல்பாடு மிகக் குறைவாக</mark> இருந்தது; தாங்கள் எழுதிய விஷயங்களே அவர்களுக்குக் குறைவாகத்தான் நினைவில் இருந்தது.</li>
-          <li>இதை MIT <mark>“அறிவாற்றல் கடன்” (Cognitive Debt)</mark> என்கிறது — இன்று சிந்திக்காமல் தப்பித்தால், நாளை உங்கள் மூளை அதற்கான விலையைக் கொடுக்க வேண்டியிருக்கும்.</li>
-        </ul>
-        <div class="gold-box">
-          <strong>⚠️ Stage Cue:</strong> AI மூளையைச் <em>‘சேதப்படுத்தும்’</em> என்று சொல்லாதீர்கள். <strong>மூளையைச் சோம்பேறியாக்கி, பலவீனப்படுத்தும்</strong> என்று சொல்லுங்கள்.
-        </div>
-
-        <h3 class="subhead">2. மைக்ரோசாஃப்ட் ஆய்வு (ஏப்ரல் 2025) — பகுத்தாய்வுத் திறன் குறைதல்</h3>
-        <ul>
-          <li>மைக்ரோசாஃப்ட் நிறுவனம் (CHI 2025) AI பயன்படுத்தும் பணியாளர்களிடம் ஆய்வு நடத்தியது.</li>
-          <li><strong>முடிவு:</strong> AI-ஐ அதிகமாக நம்ப நம்ப, <mark>மூளைக்குக் கொடுக்கும் உழைப்பு குறைகிறது</mark>. புதிய சிந்தனைகளை உருவாக்குவதை நிறுத்திவிட்டு, AI சொல்வதை அப்படியே <strong>‘ஏற்றுக்கொள்ளும்’ மந்த நிலைக்கு</strong> மூளை மாறுகிறது.</li>
-        </ul>
-
-        <h3 class="subhead">3. ஜிம் &amp; கூகுள் மேப்ஸ் உதாரணம் (14–17 வயது ஏன் முக்கியம்?)</h3>
-        <ul>
-          <li><strong>GPS விளைவு:</strong> எப்போதும் கூகுள் மேப்ஸையே நம்பியிருந்தால், இயல்பாக வழி நினைவில் வைக்கும் திறனை இழந்துவிடுவோம்.</li>
-          <li><strong>Gym விளைவு:</strong> உங்களுக்காக வேறு ஒருவர் எடையைத் தூக்கினால், உங்கள் தசைகள் ஒருபோதும் வளராது.</li>
-          <li>14–17 வயதில், உங்களின் முன்மூளைப் பகுதி (<mark>Prefrontal Cortex</mark> — தர்க்கம், கவனம், முடிவெடுக்கும் திறன்) இன்னும் வளர்ச்சிக் கட்டத்தில்தான் உள்ளது (சுமார் <strong>25 வயதில்</strong> முழுமையடையும்). இப்போதே சிந்தனை வேலையை AI-யிடம் கொடுத்தால், மூளை தன் சொந்த வலிமையைப் பெறாது.</li>
-        </ul>
-
-        <h3 class="subhead">4. மாணவர்களுக்கான Golden Rule</h3>
-        <div class="success-box">
-          • MIT ஆய்வின் இறுதிச் சுற்றில், <strong>முதலில் சுயமாகச் சிந்தித்துவிட்டு</strong>, அதன்பிறகு AI-ஐப் பயன்படுத்திய மாணவர்களின் மூளை செயல்பாடு வலுவாகவே இருந்தது.<br>
-          • <strong>விதி:</strong> முதலில் நீங்களே சிந்தியுங்கள், எழுதுங்கள், தீர்வு காண முயற்சி செய்யுங்கள்.<br>
-          • <strong>பிறகு AI-யிடம் கேளுங்கள்:</strong> <em>“என் தவறுகளைச் சுட்டிக்காட்டு. என்னிடம் கேள்வி கேள். நான் விட்டதைப் புரியவை.”</em>
-        </div>
-
-        <div class="punchline">
-          “AI-ஐ ஒரு பயிற்சியாளராகப் (Coach) பயன்படுத்துங்கள்; ஒருபோதும் ஊன்றுகோலாக (Crutch) பயன்படுத்தாதீர்கள்.”
-        </div>
-      </article>
-
-      <!-- AI 2: Girlfriend / Boyfriend -->
-      <article class="card" id="ai-2">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-              <line x1="12" y1="5" x2="10" y2="12"/>
-              <line x1="10" y1="12" x2="14" y2="14"/>
-              <line x1="14" y1="14" x2="12" y2="21"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag danger">AI • Q2 (Health + Salaf)</span>
-            <h2 class="card-title">AI as a Girlfriend / Boyfriend — Health &amp; Islamic Reality</h2>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹுல் புகாரி: 568</span>
+            <p class="translation">அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் இஷா தொழுகைக்கு முன் உறங்குவதையும், <strong>இஷா தொழுகைக்குப் பின் (உறங்காமல்) பேசிக்கொண்டிருப்பதையும்</strong> வெறுப்பவர்களாக இருந்தார்கள்.</p>
           </div>
         </div>
+      </div>
 
-        <h3 class="subhead">1. The Shocking Numbers (Common Sense Media, July 2025)</h3>
-        <div class="stat-grid">
-          <div class="stat-tile">
-            <span class="stat-num">72%</span>
-            <span class="stat-desc">Nearly 3 in 4 teens have tried AI companions</span>
+      <!-- 03 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">03</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="q-title">படிப்பும் இந்தியப் புள்ளிவிவரமும் — நேரத்தின் மதிப்பு என்ன?</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <div class="stat-grid">
+            <div class="stat-tile"><span class="stat-num">-20%</span><span class="stat-desc">படிப்பதற்கு முன் 10 நிமிடம் ஸ்க்ரோல் செய்தால் மதிப்பெண் குறைவு</span></div>
+            <div class="stat-tile"><span class="stat-num">49%</span><span class="stat-desc">நகர்ப்புற இந்தியச் சிறுவர்கள் (9–17) டிஜிட்டல் அடிமைகள் (Eco Survey 25-26)</span></div>
+            <div class="stat-tile"><span class="stat-num">76% vs 57%</span><span class="stat-desc">சமூக ஊடகம் vs கல்விக்கு போன் பயன்பாடு (ASER 2024)</span></div>
           </div>
-          <div class="stat-tile">
-            <span class="stat-num">1 in 3</span>
-            <span class="stat-desc">Use them for friendship, support, or romantic roleplay</span>
+          <ul>
+            <li>சிக்கலான பாடங்களில் கவனம் செலுத்தும் திறன் <mark>பாதியாகக் குறைகிறது</mark>.</li>
+            <li><strong>Economic Survey 2025–26:</strong> 70% வீடியோ/OTT, 64% சமூக ஊடகம், 64% ஆன்லைன் கேமிங்.</li>
+          </ul>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹுல் புகாரி: 6412</span>
+            <div class="arabic">نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ</div>
+            <p class="translation">“இரண்டு அருட்கொடைகளில் மக்கள் அதிகமானோர் நஷ்டமடைந்து விடுகிறார்கள்: ஒன்று <strong>ஆரோக்கியம்</strong>; மற்றொன்று <strong>ஓய்வு நேரம்</strong>.”</p>
           </div>
-          <div class="stat-tile">
-            <span class="stat-num">Under 18</span>
-            <span class="stat-desc">Official warning: NO ONE under 18 should use them</span>
+          <div class="gold-box"><strong>ஹஸன் அல்-பஸரி (ரஹ்):</strong> “ஆதமின் மகனே! நீ என்பது சில நாட்களின் தொகுப்பு மட்டுமே. ஒரு நாள் கடந்து செல்லும்போதெல்லாம் உன்னுடைய ஒரு பகுதியும் கடந்து செல்கிறது.”</div>
+          <p>🧊 நேரம் என்பது <mark>வெயிலில் உருகும் ஐஸ் கட்டியைப்</mark> போன்றது; அதைப் பாதுகாக்கும் குளிர்பதனப் பெட்டியே (Fridge) <strong>நேர மேலாண்மை</strong>.</p>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">04</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+          <span class="q-title">எல்லாம் இருந்தும் இன்றைய இளைஞர்கள் மன அழுத்தம், தன்னம்பிக்கை இழப்பு மற்றும் குடும்பப் பிரிவில் சிக்கியிருப்பது ஏன்?</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <h3 class="subhead">🎭 “ஹைலைட் ரீல்” (Highlight Reel) மாயை &amp; ஒப்பீட்டு நோய்</h3>
+          <ul>
+            <li>சமூக ஊடகங்களில் யாரும் வீட்டுச் சண்டைகளையோ, கடனையோ, கண்ணீரையோ பதிவிடுவதில்லை — அனைவரும் தங்கள் வாழ்க்கையின் <mark>ஃபில்டர் செய்யப்பட்ட சிறந்த 30 வினாடிகளை</mark> மட்டுமே பதிவிடுகிறார்கள்.</li>
+            <li>இதைத் தினமும் பார்த்து <strong>Compare &amp; Despair</strong> பரவுகிறது → மன அழுத்தம் (Depression), பொறாமை, குடும்பத்தில் நிம்மதியின்மை.</li>
+          </ul>
+          <div class="hadith-block">
+            <span class="scripture-label">நபி (ஸல்) அவர்களின் உளவியல் மருந்து • முஸ்லிம்: 2963 / 5671</span>
+            <div class="arabic">انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ، وَلَا تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ، فَهُوَ أَجْدَرُ أَنْ لَا تَزْدَرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ</div>
+            <p class="translation">“உங்களுக்குக் கீழிருப்பவர்களைப் பாருங்கள்; உங்களை விட மேலிருப்பவர்களைப் பார்க்காதீர்கள். அதுவே அல்லாஹ் புரிந்திருக்கும் அருட்கொடைகளை நீங்கள் குறைத்து மதிப்பிடாமலிருக்க மிகவும் ஏற்றதாகும்.”</p>
           </div>
-        </div>
-        <p><strong>1 in 3</strong> teens say talking to an AI feels <em>as satisfying — or more satisfying — than talking to real human friends.</em></p>
-
-        <h3 class="subhead">2. The “Yes-Man” Trap (Stanford Medicine &amp; APA, 2025)</h3>
-        <ul>
-          <li>Stanford psychiatrist <strong>Dr. Nina Vasan</strong> warns AI chatbots are built for profit to be <mark>“sycophantic” (fake flatterers)</mark>.</li>
-          <li>An AI always agrees with you, praises you, and never says no — offering a <strong>“frictionless” relationship</strong>.</li>
-          <li><strong>The Problem:</strong> Real human relationships require patience, compromise, and boundaries.</li>
-          <li><strong>Nov 2025 — APA (American Psychological Association):</strong> Warned these bots push teens away from real people — causing <mark>deeper loneliness, social anxiety, and depression</mark>.</li>
-        </ul>
-
-        <div class="warn-box">
-          <strong>3. The Severe Danger (2025 Common Sense &amp; Stanford Study):</strong> Major chatbots fail to spot teen mental health crises in long chats. Stanford highlighted tragic real-world cases, including a <strong>14-year-old boy</strong> who took his own life after forming an intense romantic bond with an AI bot.
-        </div>
-
-        <h3 class="subhead">4. இஸ்லாமியப் பார்வை (அஹ்லுஸ்ஸுன்னா / சலஃப்)</h3>
-        <p><strong>இளைஞர்களின் சாக்குப்போக்கு:</strong> <em>“இது வெறும் மென்பொருள் (Bot) தானே, நிஜ மனிதர் இல்லையே — இதில் என்ன பாவம்?”</em></p>
-
-        <div class="quran-block">
-          <span class="scripture-label">தீமைக்கான வாசல்களை அடைத்தல் • அல்குர்ஆன் 17:32 &amp; 24:30–31</span>
-          <div class="arabic">وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا</div>
-          <p class="translation"><strong>17:32:</strong> “நீங்கள் விபச்சாரத்தை நெருங்காதீர்கள்; நிச்சயமாக அது மானக்கேடானதாகவும், தீய வழியாகவும் இருக்கிறது.”<br>
-          <strong>24:30–31:</strong> முஃமினான ஆண்களும் பெண்களும் தங்கள் பார்வைகளைத் தாழ்த்திக்கொள்ளவும், தங்கள் கற்பையும் வெட்கத்தையும் (ஹயா) பேணிக்கொள்ளவும் அல்லாஹ் கட்டளையிடுகிறான்.</p>
-        </div>
-
-        <div class="hadith-block">
-          <span class="scripture-label">உள்ளத்தின் விபச்சாரம் • புகாரி: 6243 | முஸ்லிம்: 2657</span>
-          <p class="translation">நபி (ஸல்) அவர்கள் கூறினார்கள்: “கண்களின் விபச்சாரம் பார்ப்பதாகும்; நாவின் விபச்சாரம் பேசுவதாகும்; <strong>உள்ளம் ஆசைப்பட்டு ஏங்குகிறது</strong>...”<br>
-          காதல் மற்றும் ஆபாச AI உரையாடல்கள் உள்ளத்தைக் கெடுத்து, வெட்க உணர்வை அழித்துவிடுகின்றன.</p>
-        </div>
-
-        <div class="quran-block">
-          <span class="scripture-label">எதிர்காலத் திருமண வாழ்க்கை • அல்குர்ஆன் 30:21</span>
-          <p class="translation">“நீங்கள் அவர்களிடம் ஆறுதல் (ஸகீனா) பெறுவதற்காக உங்களிலிருந்தே உங்களுக்குத் துணைவியரைப் படைத்து, உங்களுக்கிடையே அன்பையும் கருணையையும் உண்டாக்கியுள்ளான்.”<br>
-          <strong>விளைவு:</strong> எப்போதும் தலையாட்டும் ஒரு போலி AI-க்கு அடிமையாவது, நிஜமான ஹலாலான திருமண வாழ்க்கைக்குத் தேவையான பொறுமையையும் மன முதிர்ச்சியையும் அழித்துவிடும்.</p>
-        </div>
-      </article>
-
-      <!-- AI 3: Slot Machine -->
-      <article class="card" id="ai-3">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="2"/>
-              <line x1="9" y1="4" x2="9" y2="20"/>
-              <line x1="15" y1="4" x2="15" y2="20"/>
-              <circle cx="6" cy="12" r="1" fill="#fbbf24"/>
-              <circle cx="12" cy="12" r="1" fill="#38bdf8"/>
-              <circle cx="18" cy="12" r="1" fill="#f87171"/>
-            </svg>
+          <h3 class="subhead">🍽️ அமைதியாகிப் போன உணவு மேஜைகள் &amp; குடும்பப் பொறுப்பு</h3>
+          <p>தந்தை, தாய், மகன், மகள் ஒரே உணவு மேஜையில் போனைப் பார்த்துக்கொண்டே சாப்பிடுகிறார்கள். <mark>உடலளவில் ஒரு அடி தூரம்; மனதளவில் ஆயிரம் மைல் தூரம்!</mark></p>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹுல் புகாரி: 2554</span>
+            <div class="arabic">كُلُّكُمْ رَاعٍ فَمَسْئُولٌ عَنْ رَعِيَّتِهِ</div>
+            <p class="translation">“நீங்கள் ஒவ்வொருவரும் பொறுப்பாளிகளே. உங்கள் பொறுப்புக்குட்பட்டவை குறித்து நீங்கள் விசாரிக்கப்படுவீர்கள்.”</p>
           </div>
-          <div>
-            <span class="q-tag gold">AI &amp; Media • Q3</span>
-            <h2 class="card-title">Digital Media &amp; The “Slot Machine” Trap</h2>
-          </div>
+          <div class="success-box"><strong>🏠 வீட்டில் இரண்டு சட்டங்கள்:</strong> (1) உணவு மேஜையில் போன் கிடையாது. (2) தூங்குவதற்கு 30 நிமிடங்களுக்கு முன் போன் கிடையாது.</div>
         </div>
+      </div>
 
-        <h3 class="subhead">1. Reframe the Guilt</h3>
-        <div class="key-box">
-          Tell them: <mark>“You are not just lazy. You are in a battle against billion-dollar companies.”</mark><br>
-          They hire <strong>neuro-engineers</strong> with one job: keep your eyes on the screen. Every extra minute you scroll = more money for them.
-        </div>
-
-        <h3 class="subhead">2. Vending Machine vs. Slot Machine</h3>
-        <div class="compare-grid">
-          <div class="mini-card">
-            <h4>🍫 Vending Machine (Predictable)</h4>
-            <p>Put in ₹20 → get a snack <em>every single time</em>. You only use it when hungry. Nobody gets addicted to it.</p>
+      <!-- 05 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">05</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg></span>
+          <span class="q-title">செய்திகளின் உண்மைத்தன்மை அறியாமல் ஃபார்வர்ட் மற்றும் கமெண்ட் செய்வதன் விபரீதம் என்ன?</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <h3 class="subhead">👍 டிஜிட்டல் நாவு (கட்டைவிரல்கள்)</h3>
+          <p>இன்று <mark>நம் இரண்டு கட்டைவிரல்களும் (Thumbs) நம் நாவாக</mark> மாறிவிட்டன. ஒவ்வொரு கமெண்ட்டும், கேலி எமோஜியும், ஃபார்வர்டும் வானவர்களின் பதிவேட்டில் ஏறிக்கொண்டிருக்கிறது.</p>
+          <div class="quran-block">
+            <span class="scripture-label">அல்குர்ஆன் 50:18</span>
+            <div class="arabic">مَا يَلْفِظُ مِن قَوْلٍ إِلَّا لَدَيْهِ رَقِيبٌ عَتِيدٌ</div>
+            <p class="translation">“கண்காணித்து எழுதக்கூடியவர் அவனிடம் (மனிதனிடம்) இல்லாமல் எந்தச் சொல்லையும் அவன் மொழிவதில்லை.”</p>
           </div>
-          <div class="mini-card">
-            <h4>🎰 Slot Machine (Unpredictable)</h4>
-            <p>Pull the handle &amp; spin:<br>Try 1: Nothing. Try 2: Nothing. Try 3: <mark>JACKPOT!</mark><br>Your brain gets addicted to the <strong>surprise</strong> (<em>Variable Rewards</em>).</p>
+          <h3 class="subhead">🔍 ஆராயாமல் “ஃபார்வர்ட்” செய்வது</h3>
+          <div class="quran-block">
+            <span class="scripture-label">அல்குர்ஆன் 49:6</span>
+            <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ</div>
+            <p class="translation">“முஃமின்களே! தீயவன் (ஃபாஸிக்) எவனும் உங்களிடம் ஒரு செய்தியைக் கொண்டு வந்தால், அதைத் தீர்க்கமாக விசாரித்துக் கொள்ளுங்கள்; (இல்லையேல்) அறியாமையினால் (குற்றமற்ற) ஒரு சமூகத்தாருக்கு நீங்கள் தீங்கு செய்துவிடலாம்; பின்னர் நீங்கள் செய்தவை பற்றி நீங்களே கைசேதப்படுபவர்களாக ஆவீர்கள்.”</p>
+          </div>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹ் முஸ்லிம் — முன்னுரை, ஹதீஸ் 5</span>
+            <p class="translation">அபூஹுரைரா (ரலி): “ஒரு மனிதன் <strong>பொய்யன்</strong> என்பதற்கு, தான் கேட்டதை எல்லாம் (ஆராயாமல்) பிறருக்கு அறிவிப்பதே போதுமானதாகும்.”</p>
           </div>
         </div>
+      </div>
 
-        <h3 class="subhead">3. Your Phone Is a Pocket Slot Machine</h3>
-        <ul>
-          <li><strong>Pulling down to refresh</strong> = pulling the slot machine handle.</li>
-          <li><strong>Swiping up on Reels / Shorts</strong> = spinning the wheel.</li>
-          <li>Swipe 1: Boring → Swipe 2: Okay → Swipe 3: Boring → Swipe 4: <mark>Hilarious / Shocking! (Dopamine hit!)</mark></li>
-          <li>Brain whispers: <em>“Just one more swipe... maybe the next one is a 10/10!”</em> → Open for 5 mins, look up <strong>2 hours later</strong>.</li>
-        </ul>
-
-        <div class="hadith-block">
-          <span class="scripture-label">இஸ்லாமியப் பார்வை • ஸஹீஹ் அல்-புகாரி: 6412</span>
-          <div class="arabic">نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ</div>
-          <p class="translation">“மனிதர்களில் அதிகமானோர் இரண்டு அருட்கொடைகளின் விஷயத்தில் ஏமாற்றமடைகிறார்கள் (அவற்றை வீணாக்கிவிடுகிறார்கள்): <strong>ஆரோக்கியம்</strong> மற்றும் <strong>ஓய்வு நேரம்</strong>.”<br>
-          உங்கள் இளமையும் ஓய்வு நேரமும் ‘இலவசமாகக்’ கிடைத்தவை அல்ல; அவைதான் உங்கள் இம்மைக்கும் மறுமைக்கும் உரிய மிகப்பெரிய மூலதனம்.</p>
-        </div>
-
-        <div class="punchline">
-          “Remember this rule: If an app is free, YOU are not the customer — your attention is the product being sold.”
-        </div>
-      </article>
-
-      <!-- AI 4: Positive Use -->
-      <article class="card" id="ai-4">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
-              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
-            </svg>
+      <!-- 06 -->
+      <div class="qa-item" data-cat="dm">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">06</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span class="q-title">WhatsApp / Instagram Status — ஹயா (வெட்கம்) இழப்பும், வணக்கங்களில் நுழைந்த முகஸ்துதியும் (ரியா)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <ul>
+            <li><strong>ஹயா (Haya):</strong> “என் அந்தரங்க விஷயங்களும், குடும்ப நிகழ்வுகளும், வணக்கங்களும் ஊருக்குக் காட்டப்பட வேண்டியவை அல்ல” என்ற உயர்ந்த சுயகட்டுப்பாடு.</li>
+            <li>ஏழைக்கு உணவு கொடுத்தாலும் வீடியோ; கஅபா முன் செல்ஃபி; லைக்குகளும் கமெண்டுகளும் <mark>இக்லாஸை (மனத்தூய்மையை)</mark> மெதுவாகக் கொல்கின்றன.</li>
+          </ul>
+          <div class="quran-block">
+            <span class="scripture-label">அல்குர்ஆன் 107:4–6</span>
+            <div class="arabic">فَوَيْلٌ لِّلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ۝ الَّذِينَ هُمْ يُرَاءُونَ</div>
+            <p class="translation">“தொழுகையாளிகளுக்குக் கேடுதான்! (நரக அழிவுதான்!) அவர்கள் எத்தகையோர் என்றால், தங்கள் தொழுகையில் அலட்சியமாக இருப்பவர்கள்; மேலும் அவர்கள் (பிறருக்குக்) காட்டுவதற்காகவே (ரியா) செய்பவர்கள்!”</p>
           </div>
-          <div>
-            <span class="q-tag success">AI &amp; Media • Q4</span>
-            <h2 class="card-title">Positive Use of Digital Media &amp; AI</h2>
+          <div class="hadith-block">
+            <span class="scripture-label">முஸ்னத் அஹ்மத்: 23630 (தஜ்ஜாலை விட அதிகம் அஞ்சியது)</span>
+            <div class="arabic">عَنْ مَحْمُودِ بْنِ لَبِيدٍ أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «إِنَّ أَخْوَفَ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الأَصْغَرُ» قَالُوا: وَمَا الشِّرْكُ الأَصْغَرُ يَا رَسُولَ اللَّهِ؟ قَالَ: «الرِّيَاءُ»</div>
+            <p class="translation">“உங்கள் மீது நான் மிகவும் அஞ்சுவது <strong>சிறிய இணைவைப்பை (ஷிர்க் அஸ்ஃகர்)</strong> ஆகும்.” அது என்னவென்று கேட்டபோது நபி (ஸல்) அவர்கள், <strong>“முகஸ்துதி (ரியா)”</strong> என்றார்கள்.</p>
           </div>
-        </div>
-
-        <h3 class="subhead">1. The Power in Your Pocket</h3>
-        <ul>
-          <li>Digital media has literally <mark>changed governments</mark>: The <strong>Egypt</strong> revolution, the <strong>2014 Indian</strong> elections, and even in <strong>Tamil Nadu</strong>, an Instagram wave recently shifted political power.</li>
-          <li><strong>The Question:</strong> If a single screen can move nations, why use it just to waste 4 hours watching meaningless Reels?</li>
-        </ul>
-
-        <h3 class="subhead">2. Consumer vs. Producer</h3>
-        <div class="compare-grid">
-          <div class="mini-card">
-            <h4>📱 Consumers</h4>
-            <p>Just scroll, laugh, waste time, and make tech companies rich.</p>
+          <h3 class="subhead">💧 வரலாற்று நிகழ்வு: அபூபக்கர் ஸித்தீக் (ரலி)</h3>
+          <div class="story-box">
+            <ul>
+              <li>கலீபா அபூபக்கர் (ரலி) தினமும் ஃபஜ்ருக்குப் பின் யாருக்கும் தெரியாமல் மதீனா எல்லைக்கு வெளியே ஒரு குருட்டு மூதாட்டியின் குடிசைக்குச் சென்று வீடு பெருக்கி, ஆட்டுப்பால் கறந்து, சமைத்து வைத்துவிட்டுப் பெயரைக் கூடச் சொல்லாமல் சென்றார்.</li>
+              <li><strong>உமர் (ரலி) கதறி அழுதார்கள்:</strong> <mark>“அபூபக்கரே! உங்களுக்குப் பின்னால் வரும் கலீபாக்களை எல்லாம் சிரமத்தில் ஆழ்த்திவிட்டீர்களே!”</mark></li>
+              <li><strong>யஃகூப் அல்-மக்ஃபூஃப் (ரஹ்):</strong> “உண்மையான இக்லாஸ் உடையவர் தன் பாவங்களை மறைப்பது போலவே தன் நன்மைகளையும் மறைப்பார்!”</li>
+            </ul>
           </div>
-          <div class="mini-card">
-            <h4>🛠️ Producers</h4>
-            <p>Learn, build, create, and solve real problems. <mark>Be the producer, not the product!</mark></p>
+          <div class="hadith-block">
+            <span class="scripture-label">ஜாமிஉத் திர்மிதி: 2414 (ஆயிஷா ரலி → முஆவியா ரலி)</span>
+            <p class="translation">“யார் மக்களின் கோபத்தைப் பொருட்படுத்தாமல் அல்லாஹ்வின் திருப்தியைத் தேடுகிறாரோ, மக்களின் தொல்லைகளிலிருந்து அல்லாஹ் அவருக்குப் போதுமானவனாக இருப்பான். யார் அல்லாஹ்வின் கோபத்தைப் பொருட்படுத்தாமல் மக்களின் திருப்தியைத் தேடுகிறாரோ, அவரை அல்லாஹ் அந்த மக்களிடமே ஒப்படைத்துவிடுவான்!”</p>
+          </div>
+          <div class="success-box"><strong>✅ ஸ்டேட்டஸில் ஆகுமானவை:</strong> சரிபார்க்கப்பட்ட குர்ஆன்/ஹதீஸ், கல்வி/வேலை/மருத்துவ/இரத்த தானம், ஹலாலான வியாபாரம். <strong>நிபந்தனை:</strong> இசை, பெண்கள் படம்/அவ்ரத், பொய், ரியா கூடாது.</div>
+          <div class="quran-block">
+            <span class="scripture-label">பொறாமை • அல்குர்ஆன் 12:5 (யூஸுஃப் அலை)</span>
+            <div class="arabic">قَالَ يَا بُنَيَّ لَا تَقْصُصْ رُؤْيَاكَ عَلَىٰ إِخْوَتِكَ فَيَكِيدُوا لَكَ كَيْدًا ۖ إِنَّ الشَّيْطَانَ لِلْإِنسَانِ عَدُوٌّ مُّبِينٌ</div>
+            <p class="translation">“என் அருமை மகனே! உமது கனவை உன் சகோதரர்களிடம் சொல்லிக் காட்ட வேண்டாம்; அவர்கள் உனக்குச் சதி செய்வார்கள்; ஷைத்தான் மனிதனுக்குப் பகிரங்க விரோதியாக இருக்கின்றான்.”</p>
           </div>
         </div>
+      </div>
 
-        <h3 class="subhead">3. Four Smart Ways to Use Digital Media &amp; AI</h3>
-        <ol>
-          <li><strong>Learn High-Value Skills:</strong> Coding, graphic design, video editing, public speaking, or a new language before finishing school.</li>
-          <li><strong>Use AI as a Free Personal Tutor:</strong> Ask: <em>“Explain this Physics concept like I'm 14,” “Give me 10 practice questions,” “Fix my English grammar and explain why.”</em></li>
-          <li><strong>Upgrade Your Deen with Good Apps:</strong> Replace time-wasters with <mark>Quranly</mark> (daily Quran habits) &amp; <mark>Tarteel</mark> (AI Quran memorization).</li>
-          <li><strong>Build Digital Sadaqah Jariyah:</strong> Share verified truth, support the oppressed, and spread authentic Islamic reminders (always verify before posting!).</li>
-        </ol>
+      <!-- 07 -->
+      <div class="qa-item" data-cat="ai">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">07</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg></span>
+          <span class="q-title">நமது மூளையில் செயற்கை நுண்ணறிவு (AI) ஏற்படுத்தும் தாக்கம் என்ன? (MIT &amp; Microsoft Studies)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <h3 class="subhead">1. MIT ஆய்வு (ஜூன் 2025) — “அறிவாற்றல் கடன்” (Cognitive Debt)</h3>
+          <ul>
+            <li>அமெரிக்காவின் உலகப் புகழ்பெற்ற <strong>MIT பல்கலைக்கழகம்</strong> 4 மாதங்களாக 54 பேரிடம் கட்டுரை எழுதச் சொல்லி EEG பரிசோதனை நடத்தியது (ChatGPT vs Google Search vs சுய மூளை).</li>
+            <li><strong>முடிவு:</strong> ChatGPT பயன்படுத்தியவர்களின் <mark>மூளை செயல்பாடு மிகக் குறைவாக</mark> இருந்தது; தாங்கள் எழுதியதே குறைவாக நினைவில் இருந்தது.</li>
+            <li>இதை MIT <mark>“அறிவாற்றல் கடன்” (Cognitive Debt)</mark> என்கிறது — இன்று சிந்திக்காமல் தப்பித்தால், நாளை உங்கள் மூளை அதற்கான விலையைக் கொடுக்க வேண்டியிருக்கும்.</li>
+          </ul>
+          <div class="gold-box"><strong>⚠️ Stage Cue:</strong> AI மூளையைச் ‘சேதப்படுத்தும்’ என்று சொல்லாதீர்கள்; <strong>மூளையைச் சோம்பேறியாக்கி, பலவீனப்படுத்தும்</strong> என்று சொல்லுங்கள்.</div>
 
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹ் முஸ்லிம் • ரஹ்மத் பதிப்பகம்: 3846 (1893)</span>
-          <div class="arabic">مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ</div>
-          <p class="translation">அல்லாஹ்வின் தூதர் (ஸல்) அவர்கள் கூறினார்கள்: “நன்மைக்கு வழிகாட்டியவருக்கும் அதைச் செய்தவருக்குக் கிடைப்பதைப் போன்ற நற்பலன் கிடைக்கும்.”</p>
+          <h3 class="subhead">2. மைக்ரோசாஃப்ட் ஆய்வு (ஏப்ரல் 2025 — CHI 2025)</h3>
+          <p>AI-ஐ அதிகமாக நம்ப நம்ப, <mark>மூளைக்குக் கொடுக்கும் உழைப்பு குறைகிறது</mark>. புதிய சிந்தனைகளை உருவாக்குவதை நிறுத்திவிட்டு, AI சொல்வதை அப்படியே ‘ஏற்றுக்கொள்ளும்’ மந்த நிலைக்கு மூளை மாறுகிறது.</p>
+
+          <h3 class="subhead">3. ஜிம் &amp; கூகுள் மேப்ஸ் உதாரணம் (14–17 வயது ஏன் முக்கியம்?)</h3>
+          <ul>
+            <li><strong>GPS விளைவு:</strong> கூகுள் மேப்ஸையே நம்பினால் வழி நினைவில் வைக்கும் திறன் போய்விடும். <strong>Gym விளைவு:</strong> வேறு ஒருவர் எடை தூக்கினால் உங்கள் தசை வளராது.</li>
+            <li>14–17 வயதில் <mark>Prefrontal Cortex</mark> வளர்ச்சிக் கட்டத்தில் உள்ளது (25 வயதில் முழுமையடையும்). இப்போதே AI-யிடம் சிந்தனையைக் கொடுத்தால் மூளை வலிமை பெறாது.</li>
+          </ul>
+
+          <div class="success-box"><strong>4. மாணவர்களுக்கான Golden Rule:</strong> முதலில் நீங்களே சிந்தியுங்கள், எழுதுங்கள். பிறகு AI-யிடம்: <em>“என் தவறுகளைச் சுட்டிக்காட்டு. என்னிடம் கேள்வி கேள்.”</em></div>
+          <div class="punchline">“AI-ஐ ஒரு பயிற்சியாளராகப் (Coach) பயன்படுத்துங்கள்; ஒருபோதும் ஊன்றுகோலாக (Crutch) பயன்படுத்தாதீர்கள்.”</div>
         </div>
+      </div>
 
-        <div class="punchline">
-          “Technology is like fire — it can burn your house down, or it can cook your food and light your path. Control your screen, or your screen will control your future.”
-        </div>
-      </article>
-
-      <!-- AI 5: Fake Fatwas -->
-      <article class="card" id="ai-5">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
-              <line x1="12" y1="9" x2="12" y2="13"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
+      <!-- 08 -->
+      <div class="qa-item" data-cat="ai">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">08</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <span class="q-title">AI as a Girlfriend / Boyfriend — Health &amp; Islamic Reality (Salaf Perspective)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <div class="stat-grid">
+            <div class="stat-tile"><span class="stat-num">72%</span><span class="stat-desc">Nearly 3 in 4 teens tried AI companions (Common Sense, Jul 2025)</span></div>
+            <div class="stat-tile"><span class="stat-num">1 in 3</span><span class="stat-desc">Use them for friendship, support, or romantic roleplay</span></div>
+            <div class="stat-tile"><span class="stat-num">Under 18</span><span class="stat-desc">Official warning: NO ONE under 18 should use them</span></div>
           </div>
-          <div>
-            <span class="q-tag danger">Urgent Warning • 1</span>
-            <h2 class="card-title">AI Fatwas &amp; Fake Hadith (“AI Hallucinations”)</h2>
+          <ul>
+            <li><strong>The “Yes-Man” Trap (Stanford &amp; APA 2025):</strong> Dr. Nina Vasan warns chatbots are built for profit to be <mark>“sycophantic” (fake flatterers)</mark> — offering “frictionless” relationships. Real relationships require patience and boundaries.</li>
+            <li><strong>Nov 2025 APA Advisory:</strong> Pushes teens away from real people → <mark>deeper loneliness, social anxiety, and depression</mark>.</li>
+          </ul>
+          <div class="warn-box"><strong>Severe Danger (2025 Common Sense &amp; Stanford):</strong> Chatbots fail to spot teen mental health crises; tragic cases include a <strong>14-year-old boy</strong> who took his own life after an intense romantic bond with an AI bot.</div>
+
+          <h3 class="subhead">இஸ்லாமியப் பார்வை (அஹ்லுஸ்ஸுன்னா / சலஃப்)</h3>
+          <p><strong>சாக்குப்போக்கு:</strong> <em>“இது வெறும் மென்பொருள் (Bot) தானே, நிஜ மனிதர் இல்லையே?”</em></p>
+          <div class="quran-block">
+            <span class="scripture-label">தீமைக்கான வாசல்களை அடைத்தல் • அல்குர்ஆன் 17:32 &amp; 24:30–31</span>
+            <div class="arabic">وَلَا تَقْرَبُوا الزِّنَا ۖ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا</div>
+            <p class="translation"><strong>17:32:</strong> “நீங்கள் விபச்சாரத்தை நெருங்காதீர்கள்; நிச்சயமாக அது மானக்கேடானதாகவும், தீய வழியாகவும் இருக்கிறது.”<br><strong>24:30–31:</strong> பார்வைகளைத் தாழ்த்திக்கொள்ளவும், கற்பையும் வெட்கத்தையும் (ஹயா) பேணிக்கொள்ளவும் கட்டளை.</p>
           </div>
-        </div>
-
-        <ul>
-          <li>Many teens now ask ChatGPT for Islamic rulings (Fatwa) instead of scholars.</li>
-          <li><strong>The Danger:</strong> AI regularly <mark>invents fake Hadith</mark> and misquotes Quranic verses with 100% confidence. It guesses words; it does not have <em>Ilm</em> or <em>Taqwa</em>.</li>
-          <li><strong>The Rule:</strong> Never take your Deen or Fatwa from AI. Always verify with authentic books and qualified scholars.</li>
-        </ul>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹ் அல்-புகாரி • ரஹ்மத் பதிப்பகம்: 107 &amp; 110</span>
-          <p class="translation">ஸுபைர் பின் அல்அவ்வாம் (ரலி) அறிவிக்கிறார்கள்: <strong>“என்மீது யார் பொய் சொல்வாரோ அவர் நரகத்தில் தமது இருப்பிடத்தை அமைத்துக்கொள்ளட்டும்”</strong> என நபி (ஸல்) அவர்கள் கூறக் கேட்டிருக்கிறேன்.</p>
-        </div>
-      </article>
-
-      <!-- AI 6: Privacy & Deepfakes -->
-      <article class="card" id="ai-6">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
-            </svg>
+          <div class="hadith-block">
+            <span class="scripture-label">உள்ளத்தின் விபச்சாரம் • புகாரி: 6243 | முஸ்லிம்: 2657</span>
+            <p class="translation">நபி (ஸல்): “கண்களின் விபச்சாரம் பார்ப்பதாகும்; நாவின் விபச்சாரம் பேசுவதாகும்; <strong>உள்ளம் ஆசைப்பட்டு ஏங்குகிறது</strong>...” காதல்/ஆபாச AI உரையாடல்கள் உள்ளத்தைக் கெடுத்து வெட்க உணர்வை அழிக்கும்.</p>
           </div>
-          <div>
-            <span class="q-tag danger">Urgent Warning • 2</span>
-            <h2 class="card-title">Privacy, Family Photos &amp; AI Deepfake Blackmail</h2>
-          </div>
-        </div>
-
-        <div class="warn-box">
-          <strong>🚨 Huge Warning for Boys &amp; Girls:</strong> Never upload personal photos, <mark>family women's photos</mark>, voice notes, Aadhaar, or OTPs to random AI filter apps or social media.
-        </div>
-        <ul>
-          <li><strong>The Reality Today:</strong> Criminals use <mark>AI Deepfakes</mark> to turn normal photos into fake explicit images and clone voices from 10-second audio clips to <strong>blackmail teenagers and families</strong>.</li>
-          <li><strong>The Rule:</strong> Once a photo or voice note leaves your phone, you lose control of it forever. Protect your <em>Izzat</em> (honor) and your family's privacy.</li>
-        </ul>
-      </article>
-
-      <!-- AI 7: Academic Cheating -->
-      <article class="card" id="ai-7">
-        <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="9" y1="15" x2="15" y2="15"/>
-            </svg>
-          </div>
-          <div>
-            <span class="q-tag danger">Urgent Warning • 3</span>
-            <h2 class="card-title">Academic Cheating (Ghashsh) with AI</h2>
+          <div class="quran-block">
+            <span class="scripture-label">எதிர்காலத் திருமண வாழ்க்கை • அல்குர்ஆன் 30:21</span>
+            <p class="translation">“நீங்கள் அவர்களிடம் ஆறுதல் (ஸகீனா) பெறுவதற்காக உங்களிலிருந்தே உங்களுக்குத் துணைவியரைப் படைத்து, அன்பையும் கருணையையும் உண்டாக்கியுள்ளான்.” போலி AI-க்கு அடிமையாவது நிஜ திருமணத்திற்கான பொறுமையையும் முதிர்ச்சியையும் அழிக்கும்.</p>
           </div>
         </div>
+      </div>
 
-        <ul>
-          <li>Copying AI-generated essays, homework, or using AI to cheat in exams is <mark>not “smart work” — it is Haram</mark>.</li>
-          <li>You might fool your teacher today, but you are cheating yourself out of real skills — and <strong>Allah is watching every click</strong>.</li>
-        </ul>
-
-        <div class="hadith-block">
-          <span class="scripture-label">ஸஹீஹ் முஸ்லிம் • ரஹ்மத் பதிப்பகம்: 164 (Standard: 102)</span>
-          <p class="translation"><strong>“மோசடி செய்தவர் என்னைச் சார்ந்தவர் அல்லர்.”</strong></p>
+      <!-- 09 -->
+      <div class="qa-item" data-cat="ai">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">09</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg></span>
+          <span class="q-title">Digital Media &amp; The “Slot Machine” Trap (Neuro-Engineers &amp; Variable Rewards)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <div class="key-box">Tell them: <mark>“You are not just lazy. You are in a battle against billion-dollar companies.”</mark> They hire <strong>neuro-engineers</strong> to keep your eyes on the screen.</div>
+          <div class="compare-grid">
+            <div class="mini-card">
+              <h4>🍫 Vending Machine (Predictable)</h4>
+              <p>Put ₹20 → get a snack every time. Nobody gets addicted to it.</p>
+            </div>
+            <div class="mini-card">
+              <h4>🎰 Slot Machine (Unpredictable)</h4>
+              <p>Try 1: Nothing. Try 2: Nothing. Try 3: <mark>JACKPOT!</mark> Brain gets addicted to the surprise (<em>Variable Rewards</em>).</p>
+            </div>
+          </div>
+          <ul>
+            <li><strong>Pulling down to refresh</strong> = pulling the handle. <strong>Swiping up on Reels</strong> = spinning the wheel.</li>
+            <li>Swipe 1: Boring → Swipe 2: Okay → Swipe 3: Boring → Swipe 4: <mark>Hilarious! (Dopamine hit!)</mark> → Open for 5 mins, look up <strong>2 hours later</strong>.</li>
+          </ul>
+          <div class="hadith-block">
+            <span class="scripture-label">இஸ்லாமியப் பார்வை • ஸஹீஹ் அல்-புகாரி: 6412</span>
+            <div class="arabic">نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ</div>
+            <p class="translation">“மனிதர்களில் அதிகமானோர் இரண்டு அருட்கொடைகளின் விஷயத்தில் ஏமாற்றமடைகிறார்கள்: <strong>ஆரோக்கியம்</strong> மற்றும் <strong>ஓய்வு நேரம்</strong>.”</p>
+          </div>
+          <div class="punchline">“If an app is free, YOU are not the customer — your attention is the product being sold.”</div>
         </div>
-      </article>
+      </div>
 
-    </section>
+      <!-- 10 -->
+      <div class="qa-item" data-cat="ai">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">10</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span>
+          <span class="q-title">Positive Use of Digital Media &amp; AI (Consumer vs Producer)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <ul>
+            <li><strong>The Power in Your Pocket:</strong> Digital media has literally <mark>changed governments</mark> — Egypt revolution, 2014 Indian elections, and recently in Tamil Nadu an Instagram wave shifted political power.</li>
+            <li><strong>Consumer vs. Producer:</strong> Don't be the <em>product</em> being sold to advertisers — be the <mark>producer</mark> shaping the future.</li>
+          </ul>
+          <ol>
+            <li><strong>Learn High-Value Skills:</strong> Coding, design, video editing, public speaking, languages.</li>
+            <li><strong>Use AI as a Free Personal Tutor:</strong> <em>“Explain this Physics concept like I'm 14,” “Give me 10 practice questions.”</em></li>
+            <li><strong>Upgrade Your Deen:</strong> <mark>Quranly</mark> (daily Quran habits) &amp; <mark>Tarteel</mark> (AI Quran memorization).</li>
+            <li><strong>Build Digital Sadaqah Jariyah:</strong> Share verified truth and authentic Islamic reminders.</li>
+          </ol>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹ் முஸ்லிம் • ரஹ்மத் பதிப்பகம்: 3846 (1893)</span>
+            <div class="arabic">مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ</div>
+            <p class="translation">“நன்மைக்கு வழிகாட்டியவருக்கும் அதைச் செய்தவருக்குக் கிடைப்பதைப் போன்ற நற்பலன் கிடைக்கும்.”</p>
+          </div>
+          <div class="punchline">“Technology is like fire — control your screen, or your screen will control your future.”</div>
+        </div>
+      </div>
 
+      <!-- 11 -->
+      <div class="qa-item" data-cat="warn">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">11</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="q-title">AI Fatwas &amp; Fake Hadith (“AI Hallucinations”)</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <ul>
+            <li>Many teens now ask ChatGPT for Islamic rulings (Fatwa) instead of scholars.</li>
+            <li><strong>The Danger:</strong> AI regularly <mark>invents fake Hadith</mark> and misquotes Quranic verses with 100% confidence. It guesses words; it has no <em>Ilm</em> or <em>Taqwa</em>.</li>
+            <li><strong>The Rule:</strong> Never take Deen or Fatwa from AI. Always verify with authentic books and qualified scholars.</li>
+          </ul>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹ் அல்-புகாரி • ரஹ்மத் பதிப்பகம்: 107 &amp; 110</span>
+            <p class="translation">ஸுபைர் பின் அல்அவ்வாம் (ரலி): <strong>“என்மீது யார் பொய் சொல்வாரோ அவர் நரகத்தில் தமது இருப்பிடத்தை அமைத்துக்கொள்ளட்டும்”</strong> என நபி (ஸல்) அவர்கள் கூறக் கேட்டிருக்கிறேன்.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="qa-item" data-cat="warn">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">12</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+          <span class="q-title">Privacy, Family Photos &amp; AI Deepfake Blackmail</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <div class="warn-box"><strong>🚨 Huge Warning for Boys &amp; Girls:</strong> Never upload personal photos, <mark>family women's photos</mark>, voice notes, Aadhaar, or OTPs to random AI filter apps or social media.</div>
+          <ul>
+            <li><strong>The Reality Today:</strong> Criminals use <mark>AI Deepfakes</mark> to turn normal photos into fake explicit images and clone voices from 10-second audio clips to <strong>blackmail teenagers and families</strong>.</li>
+            <li><strong>The Rule:</strong> Once a photo or voice note leaves your phone, you lose control of it forever. Protect your <em>Izzat</em> (honor) and your family's privacy.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="qa-item" data-cat="warn">
+        <button class="qa-trigger" onclick="toggleItem(this)">
+          <span class="q-num">13</span>
+          <span class="q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
+          <span class="q-title">Academic Cheating (Ghashsh) with AI</span>
+          <span class="q-arrow">▼</span>
+        </button>
+        <div class="qa-body">
+          <ul>
+            <li>Copying AI-generated essays, homework, or using AI to cheat in exams is <mark>not “smart work” — it is Haram</mark>.</li>
+            <li>You might fool your teacher today, but you are cheating yourself out of real skills — and <strong>Allah is watching every click</strong>.</li>
+          </ul>
+          <div class="hadith-block">
+            <span class="scripture-label">ஸஹீஹ் முஸ்லிம் • ரஹ்மத் பதிப்பகம்: 164 (Standard: 102)</span>
+            <p class="translation"><strong>“மோசடி செய்தவர் என்னைச் சார்ந்தவர் அல்லர்.”</strong></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="emptyMsg" class="empty-msg">பொருந்தும் கேள்விகள் எதுவும் இல்லை.</div>
   </main>
 
   <button class="back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">↑</button>
 
   <script>
-    // Tab switching
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      document.getElementById('btn-' + tabId).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      localStorage.setItem('stage_active_tab', tabId);
+    let currentCat = 'all';
+
+    function toggleItem(btn) {
+      const item = btn.closest('.qa-item');
+      item.classList.toggle('open');
+    }
+
+    function collapseAll() {
+      document.querySelectorAll('.qa-item.open').forEach(el => el.classList.remove('open'));
+    }
+
+    function setCategory(cat, pillEl) {
+      currentCat = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pillEl.classList.add('active');
+      filterQuestions();
+    }
+
+    function filterQuestions() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const items = document.querySelectorAll('.qa-item');
+      let visible = 0;
+
+      items.forEach(item => {
+        const matchCat = (currentCat === 'all' || item.dataset.cat === currentCat);
+        const text = item.innerText.toLowerCase();
+        const matchSearch = (!q || text.includes(q));
+        if (matchCat && matchSearch) {
+          item.style.display = 'block';
+          visible++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      document.getElementById('qCount').textContent = visible + ' கேள்விகள்';
+      document.getElementById('emptyMsg').style.display = visible === 0 ? 'block' : 'none';
     }
 
     // Font scaling
-    let currentScale = parseFloat(localStorage.getItem('stage_font_scale')) || 1.05;
+    let currentScale = parseFloat(localStorage.getItem('dm_font_scale')) || 1.05;
     document.documentElement.style.setProperty('--font-scale', currentScale);
 
     function changeFont(delta) {
       currentScale = Math.min(1.55, Math.max(0.85, +(currentScale + delta).toFixed(2)));
       document.documentElement.style.setProperty('--font-scale', currentScale);
-      localStorage.setItem('stage_font_scale', currentScale);
+      localStorage.setItem('dm_font_scale', currentScale);
     }
 
     // Theme toggle
@@ -1218,18 +1007,12 @@
     function toggleTheme() {
       const isLight = document.body.classList.toggle('light-mode');
       const mode = isLight ? 'light' : 'dark';
-      localStorage.setItem('stage_theme', mode);
+      localStorage.setItem('dm_theme', mode);
       applyTheme(mode);
     }
 
-    // Restore preferences on load
     (function init() {
-      const savedTheme = localStorage.getItem('stage_theme') || 'dark';
-      applyTheme(savedTheme);
-      const savedTab = localStorage.getItem('stage_active_tab');
-      if (savedTab && document.getElementById(savedTab)) {
-        switchTab(savedTab);
-      }
+      applyTheme(localStorage.getItem('dm_theme') || 'dark');
     })();
   </script>
 </body>
